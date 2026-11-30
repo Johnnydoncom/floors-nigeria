@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUp,
   BadgeCheck,
   ChevronDown,
@@ -17,7 +16,6 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react";
-import { SampleRequestForm } from "./SampleRequestForm";
 import { Logo } from "./Logo";
 import { getNavigation } from "@/lib/api/navigation";
 import { getPages } from "@/lib/api/content";
@@ -161,14 +159,6 @@ export async function Footer() {
               </p>
             </address>
 
-            <div className="max-w-md rounded-xl border border-white/10 bg-white/[0.03] p-5">
-              <p className="font-display text-sm font-semibold">Samples and datasheets</p>
-              <p className="mb-4 mt-1 text-xs text-primary-foreground/55">
-                Start with your email, then tell us which floors and where to send them.
-              </p>
-              <SampleRequestForm />
-            </div>
-
             {SOCIAL_LINKS.length > 0 && (
               <ul className="flex items-center gap-2" aria-label="Floor Nigeria on social media">
                 {SOCIAL_LINKS.map(({ label, href }) => {
@@ -223,17 +213,6 @@ export async function Footer() {
                 </details>
               ))}
             </div>
-
-            <Link
-              href="/products"
-              className="group mt-8 inline-flex items-center gap-2 font-display text-sm font-semibold text-gold-light lg:mt-12"
-            >
-              Browse the full catalogue
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                aria-hidden
-              />
-            </Link>
           </nav>
         </div>
 
