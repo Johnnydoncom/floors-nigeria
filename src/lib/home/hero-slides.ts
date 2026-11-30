@@ -53,7 +53,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: "spc",
     hint: "100% waterproof rigid core",
     label: "SPC & vinyl",
-    title: "Waterproof floors for busy Nigerian homes",
+    title: "Waterproof floors for busy homes",
     copy: "Rigid-core SPC and vinyl planks that take spills, daily mopping and rainy-season humidity in their stride.",
     image: {
       name: "hero-living",
@@ -86,7 +86,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     hint: "Specified, supplied and installed",
     label: "Hotels & offices",
     // Replaced with the names of real reference projects when the API has them.
-    title: "Floors for hotels, offices and hospitals across Nigeria",
+    title: "Floors for hotels, offices and hospitals",
     copy: "Specification, supply and installation by our own crews, from one boardroom to a whole tower.",
     image: {
       name: "hero-hotel",

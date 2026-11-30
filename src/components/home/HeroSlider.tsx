@@ -163,14 +163,15 @@ export function HeroSlider({
   const slide = slides[index];
 
   return (
-    // Up to a full screen under the header. On phones the slide tabs must clear
-    // the floating action bar (4rem tall, 0.75rem above the edge, plus a
-    // little air), so the hero is 5rem shorter there.
+    // A column: the copy takes the room left above the slide controls, so the
+    // two can never overlap whatever the screen or the slide. Up to a full
+    // screen under the header; on phones 5rem shorter, to clear the floating
+    // action bar (4rem tall, 0.75rem above the edge, plus air).
     <section
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Featured floors"
-      className="relative isolate h-[calc(100svh-var(--header-height))] max-h-[54rem] min-h-[36rem] overflow-hidden bg-charcoal-dark text-primary-foreground max-lg:h-[calc(100svh-var(--header-height)-5rem)] max-lg:max-h-[44rem] max-lg:min-h-[30rem]"
+      className="relative isolate flex h-[calc(100svh-var(--header-height))] max-h-[52rem] min-h-[34rem] flex-col overflow-hidden bg-charcoal-dark text-primary-foreground max-lg:h-[calc(100svh-var(--header-height)-5rem)] max-lg:max-h-[46rem] max-lg:min-h-[28rem]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -236,120 +237,94 @@ export function HeroSlider({
         );
       })}
 
-      {/* Legibility: dark from the left for the copy, from the bottom for the tabs. */}
+      {/* Legibility: on desktop dark from the left, under the copy; on tablets and
+          phones, where the copy spans the photo, dark from the bottom up. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(90deg,oklch(0.145_0.002_85/0.78)_0%,oklch(0.145_0.002_85/0.42)_42%,transparent_70%)] max-md:bg-[linear-gradient(0deg,oklch(0.145_0.002_85/0.9)_0%,oklch(0.145_0.002_85/0.55)_45%,oklch(0.145_0.002_85/0.1)_75%)]"
+        className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(90deg,oklch(0.145_0.002_85/0.8)_0%,oklch(0.145_0.002_85/0.45)_45%,transparent_72%)] max-lg:bg-[linear-gradient(0deg,oklch(0.145_0.002_85/0.94)_0%,oklch(0.145_0.002_85/0.72)_42%,oklch(0.145_0.002_85/0.18)_78%)]"
       />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-48 bg-gradient-to-t from-charcoal-dark/85 to-transparent"
       />
 
-      {/* Copy */}
-      <div className="container-fluid relative z-40 flex h-full flex-col justify-end pb-24 md:justify-center md:pb-28">
-        <div className="flex w-full items-end justify-between gap-12">
-          <div className="max-w-[42rem]">
-            <h1 className="flex items-center gap-3 font-display text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary-foreground/80 md:text-xs">
-              <span aria-hidden className="h-px w-8 shrink-0 bg-gold" />
-              {heading}
-            </h1>
-            <div key={run}>
-              <h2
-                className="hero-copy-in mt-5 text-balance font-display text-[2.15rem] leading-[1.04] min-[400px]:text-[2.4rem] tracking-[-0.025em] [text-shadow:0_2px_28px_oklch(0_0_0/0.35)] sm:text-5xl lg:text-[3.6rem] xl:text-[4.25rem]"
-                style={{ animationDelay: "120ms" }}
-              >
-                {slide.title}
-              </h2>
-              <p
-                className="hero-copy-in mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-primary-foreground/85 md:text-lg"
-                style={{ animationDelay: "260ms" }}
-              >
-                {slide.copy}
-              </p>
-              <p
-                className="hero-copy-in mt-4 font-display text-sm font-semibold text-gold-light xl:hidden [@media(max-height:700px)]:hidden"
-                style={{ animationDelay: "340ms" }}
-              >
-                {slide.note ?? slide.hint}
-              </p>
-              <div
-                className="hero-copy-in mt-8 flex flex-wrap gap-3"
-                style={{ animationDelay: "420ms" }}
-              >
-                <Link
-                  href={slide.primary.href}
-                  className="btn btn-gold shadow-[0_12px_30px_-10px_oklch(0.7_0.12_80/0.7)] max-sm:w-full"
-                >
-                  {slide.primary.label} <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-                <Link href={slide.secondary.href} className="btn btn-outline-light max-sm:hidden">
-                  {slide.secondary.label}
-                </Link>
-              </div>
-            </div>
-
-            {/* Straight into the catalogue, whatever the slide is about. */}
-            {floors.length > 0 && (
-              <nav aria-label="Shop by floor" className="mt-10 hidden items-center gap-2 lg:flex [@media(max-height:820px)]:mt-7 [@media(max-height:760px)]:!hidden">
-                <span className="mr-2 shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground/60">
-                  Shop by floor
-                </span>
-                <ul className="flex flex-wrap gap-2">
-                  {floors.map((floor) => (
-                    <li key={floor.href}>
-                      <Link
-                        href={floor.href}
-                        className="inline-flex rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-primary-foreground/90 backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-charcoal-dark"
-                      >
-                        {floor.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-          </div>
-
-          {/* The slide's live figure, as a card on wide screens. */}
-          <div
-            key={`card-${run}`}
-            className="hero-copy-in hidden w-72 shrink-0 rounded-2xl border border-white/15 bg-charcoal-dark/50 p-6 shadow-2xl backdrop-blur-md xl:block"
-            style={{ animationDelay: "560ms" }}
-          >
-            <p className="flex items-center justify-between font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold-light">
-              {slide.label}
-              <span className="tabular-nums text-primary-foreground/50">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+      {/* Copy. The headline scales with the screen's width and its height. */}
+      <div className="container-fluid relative z-40 flex min-h-0 flex-1 flex-col justify-end pb-4 pt-8 lg:justify-center lg:py-10">
+        <div className="max-w-[40rem] lg:max-w-[44rem]">
+          <h1 className="flex items-center gap-3 font-display text-xs font-medium text-primary-foreground/80 sm:text-[0.7rem] sm:font-semibold sm:uppercase sm:tracking-[0.2em] md:text-xs">
+            <span aria-hidden className="hidden h-px w-8 shrink-0 bg-gold sm:block" />
+            {heading}
+          </h1>
+          <div key={run}>
+            <h2
+              className="hero-copy-in mt-3 text-balance font-display text-[clamp(2rem,min(5.4vw,6.6svh),3.75rem)] leading-[1.06] tracking-[-0.02em] [text-shadow:0_2px_28px_oklch(0_0_0/0.35)] sm:mt-4"
+              style={{ animationDelay: "100ms" }}
+            >
+              {slide.title}
+            </h2>
+            <p
+              className="hero-copy-in mt-4 line-clamp-3 max-w-[34rem] text-pretty text-[0.95rem] leading-relaxed text-primary-foreground/85 md:mt-5 md:text-[1.05rem] [@media(max-height:700px)]:line-clamp-2"
+              style={{ animationDelay: "220ms" }}
+            >
+              {slide.copy}
             </p>
-            <p className="mt-3 text-balance font-display text-2xl font-semibold leading-tight">
+            <p
+              className="hero-copy-in mt-3 font-display text-sm font-semibold text-gold-light lg:hidden [@media(max-height:700px)]:hidden"
+              style={{ animationDelay: "300ms" }}
+            >
               {slide.note ?? slide.hint}
             </p>
-            {slide.note && <p className="mt-2 text-sm text-primary-foreground/65">{slide.hint}</p>}
-            <Link
-              href={slide.primary.href}
-              className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground"
+            <div
+              className="hero-copy-in mt-6 flex flex-wrap gap-3 md:mt-8"
+              style={{ animationDelay: "380ms" }}
             >
-              {slide.primary.label}
-              <ArrowRight
-                className="h-4 w-4 text-gold-light transition-transform group-hover:translate-x-1"
-                aria-hidden
-              />
-            </Link>
+              <Link
+                href={slide.primary.href}
+                className="btn btn-gold shadow-[0_12px_30px_-10px_oklch(0.7_0.12_80/0.7)] max-sm:w-full"
+              >
+                {slide.primary.label} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link href={slide.secondary.href} className="btn btn-outline-light max-sm:hidden">
+                {slide.secondary.label}
+              </Link>
+            </div>
           </div>
+
+          {/* Straight into the catalogue, whatever the slide is about. */}
+          {floors.length > 0 && (
+            <nav
+              aria-label="Shop by floor"
+              className="mt-8 hidden items-center gap-3 lg:flex [@media(max-height:720px)]:!hidden"
+            >
+              <span className="shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground/60">
+                Shop by floor
+              </span>
+              <ul className="flex flex-wrap gap-2">
+                {floors.map((floor) => (
+                  <li key={floor.href}>
+                    <Link
+                      href={floor.href}
+                      className="inline-flex rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-primary-foreground/90 transition hover:border-white hover:bg-white hover:text-charcoal-dark"
+                    >
+                      {floor.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </div>
 
-      {/* Tabs: one per slide, each a progress bar while it is showing. */}
-      <div className="absolute inset-x-0 bottom-0 z-40">
-        <div className="container-fluid flex items-end gap-3 pb-5 md:gap-6 md:pb-7">
+      {/* Controls, in the column under the copy: a progress tab per slide. */}
+      <div className="relative z-40 shrink-0">
+        <div className="container-fluid flex items-end gap-3 pb-5 pt-2 md:gap-6 md:pb-7">
           <button
             type="button"
             onClick={() => setStopped((value) => !value)}
             aria-label={stopped ? "Play slides" : "Pause slides"}
             className={cn(
-              "grid grid-cols-1 h-9 w-9 shrink-0 place-items-center rounded-full border border-primary-foreground/30 text-primary-foreground/90 transition hover:border-primary-foreground hover:bg-primary-foreground/10",
+              "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-primary-foreground/30 text-primary-foreground/90 transition hover:border-primary-foreground hover:bg-primary-foreground/10",
               reducedMotion && "hidden",
             )}
           >
@@ -360,10 +335,11 @@ export function HeroSlider({
             )}
           </button>
 
+          {/* Clears the chat launcher on the right (on wider screens the arrows do). */}
           <div
             role="tablist"
             aria-label="Choose a slide"
-            className="grid flex-1 grid-cols-4 gap-2 max-md:mr-16 md:gap-5"
+            className="grid flex-1 grid-cols-4 gap-2 max-md:mr-16 md:gap-4 lg:gap-6"
           >
             {slides.map((item, position) => {
               const selected = position === index;
@@ -378,10 +354,11 @@ export function HeroSlider({
                   id={`${baseId}-tab-${position}`}
                   aria-selected={selected}
                   aria-controls={`${baseId}-slide-${position}`}
+                  aria-label={item.label}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => go(position)}
                   onKeyDown={onTabKeyDown}
-                  className="group min-w-0 py-2 text-left"
+                  className="group min-w-0 py-3 text-left"
                 >
                   <span className="relative block h-[3px] overflow-hidden rounded-full bg-primary-foreground/25">
                     <span
@@ -401,9 +378,10 @@ export function HeroSlider({
                       onAnimationEnd={selected ? () => go(index + 1) : undefined}
                     />
                   </span>
+                  {/* Labels only where four of them fit whole. */}
                   <span
                     className={cn(
-                      "mt-3 hidden truncate font-display text-sm font-semibold transition-colors md:block",
+                      "mt-3 hidden truncate font-display text-sm font-semibold transition-colors lg:block",
                       selected
                         ? "text-primary-foreground"
                         : "text-primary-foreground/60 group-hover:text-primary-foreground/90",
@@ -411,7 +389,7 @@ export function HeroSlider({
                   >
                     {item.label}
                   </span>
-                  <span className="mt-0.5 hidden truncate text-xs text-primary-foreground/55 lg:block">
+                  <span className="mt-0.5 hidden truncate text-xs text-primary-foreground/55 xl:block">
                     {item.note ?? item.hint}
                   </span>
                 </button>
@@ -419,7 +397,7 @@ export function HeroSlider({
             })}
           </div>
 
-          <div className="mr-16 hidden shrink-0 items-center gap-3 pb-1 md:flex">
+          <div className="mr-16 hidden shrink-0 items-center gap-3 md:flex">
             <p className="font-display text-sm tabular-nums text-primary-foreground/60" aria-hidden>
               <span className="text-primary-foreground">{String(index + 1).padStart(2, "0")}</span>
               {" / "}
