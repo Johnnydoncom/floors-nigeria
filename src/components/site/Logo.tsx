@@ -1,21 +1,27 @@
 import Image from "next/image";
 
+/**
+ * The wordmark. `invert` is the version for dark backgrounds: a separate file
+ * (cream frame and lettering, transparent inside, gold mark kept), because the
+ * original's inside is opaque white and a CSS invert turns it into a white slab.
+ */
 export function Logo({
   className = "h-8 w-auto",
   invert = false,
+  priority = !invert,
 }: {
   className?: string;
   invert?: boolean;
+  priority?: boolean;
 }) {
   return (
     <Image
-      src="/images/floors-ng-logo.png"
+      src={invert ? "/images/floors-ng-logo-light.png" : "/images/floors-ng-logo.png"}
       alt="Floors NG — Floors Nigeria"
-      width={200}
-      height={48}
+      width={350}
+      height={70}
       className={className}
-      style={invert ? { filter: "brightness(0) invert(1)" } : undefined}
-      priority
+      priority={priority}
     />
   );
 }

@@ -2,6 +2,7 @@ import { preload } from "react-dom";
 import { HeroSlider, type HeroSlideView } from "./HeroSlider";
 import { HERO_SLIDES, heroFallbackSrc, heroSrcSet, type HeroSlide } from "@/lib/home/hero-slides";
 import { getPortfolio } from "@/lib/api/content";
+import { getNavigation } from "@/lib/api/navigation";
 import { area } from "@/lib/format";
 import { fromPrice } from "@/lib/home/prices";
 
@@ -11,16 +12,22 @@ export const HOME_HEADING = "Flooring supplied and installed across Nigeria";
 /** The hero with its live figures: "from" prices and the reference projects. */
 export async function HomeHero() {
   preloadFirstSlide();
-  const [prices, projects] = await Promise.all([
+  const [prices, projects, floors] = await Promise.all([
     Promise.all(HERO_SLIDES.map((slide) => (slide.priceFrom ? fromPrice(slide.priceFrom) : null))),
     getPortfolio({ limit: 12 }),
+    // Quick links under the copy, only to floors the live catalogue has.
+    getNavigation()
+      .then((navigation) =>
+        navigation.floors.slice(0, 6).map(({ label, href }) => ({ label, href })),
+      )
+      .catch(() => []),
   ]);
 
   const slides = HERO_SLIDES.map<HeroSlideView>((slide, position) =>
     slide.id === "projects" ? withProjects(slide, projects) : { ...slide, note: prices[position] },
   );
 
-  return <HeroSlider slides={slides} heading={HOME_HEADING} />;
+  return <HeroSlider slides={slides} heading={HOME_HEADING} floors={floors} />;
 }
 
 /** The hero without live figures, while they load. */

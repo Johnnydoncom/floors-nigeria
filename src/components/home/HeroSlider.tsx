@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import {
   HERO_INTERVAL,
   heroFallbackSrc,
@@ -51,7 +51,18 @@ function usePrefersReducedMotion(): boolean {
   );
 }
 
-export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; heading: string }) {
+/** A quick link under the copy to one of the headline floors. */
+export type HeroFloorLink = { label: string; href: string };
+
+export function HeroSlider({
+  slides,
+  heading,
+  floors = [],
+}: {
+  slides: HeroSlideView[];
+  heading: string;
+  floors?: HeroFloorLink[];
+}) {
   const baseId = useId();
   const count = slides.length;
   const reducedMotion = usePrefersReducedMotion();
@@ -152,13 +163,14 @@ export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; headi
   const slide = slides[index];
 
   return (
-    // On phones the slide tabs must clear the action bar (4rem), so the hero is
-    // that much shorter there — a fixed amount, so nothing jumps as it hides.
+    // Up to a full screen under the header. On phones the slide tabs must clear
+    // the floating action bar (4rem tall, 0.75rem above the edge, plus a
+    // little air), so the hero is 5rem shorter there.
     <section
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Featured floors"
-      className="relative isolate h-[calc(100svh-var(--header-height))] max-h-[38rem] min-h-[36rem] max-lg:h-[calc(100svh-var(--header-height)-4rem)] overflow-hidden bg-charcoal-dark text-primary-foreground"
+      className="relative isolate h-[calc(100svh-var(--header-height))] max-h-[54rem] min-h-[36rem] overflow-hidden bg-charcoal-dark text-primary-foreground max-lg:h-[calc(100svh-var(--header-height)-5rem)] max-lg:max-h-[44rem] max-lg:min-h-[30rem]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -235,27 +247,96 @@ export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; headi
       />
 
       {/* Copy */}
-      <div className="container-fluid relative z-40 flex h-full flex-col justify-end pb-28 md:justify-center md:pb-24">
-        <div className="max-w-[40rem]">
-          <h1 className="font-display text-sm font-medium text-primary-foreground/75">{heading}</h1>
-          <div key={run} className="hero-copy-in">
-            <h2 className="mt-4 text-balance font-display text-[2.4rem] leading-[1.04] tracking-[-0.025em] sm:text-5xl lg:text-[4.1rem]">
-              {slide.title}
-            </h2>
-            <p className="mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-primary-foreground/80 md:text-lg">
-              {slide.copy}
+      <div className="container-fluid relative z-40 flex h-full flex-col justify-end pb-24 md:justify-center md:pb-28">
+        <div className="flex w-full items-end justify-between gap-12">
+          <div className="max-w-[42rem]">
+            <h1 className="flex items-center gap-3 font-display text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary-foreground/80 md:text-xs">
+              <span aria-hidden className="h-px w-8 shrink-0 bg-gold" />
+              {heading}
+            </h1>
+            <div key={run}>
+              <h2
+                className="hero-copy-in mt-5 text-balance font-display text-[2.15rem] leading-[1.04] min-[400px]:text-[2.4rem] tracking-[-0.025em] [text-shadow:0_2px_28px_oklch(0_0_0/0.35)] sm:text-5xl lg:text-[3.6rem] xl:text-[4.25rem]"
+                style={{ animationDelay: "120ms" }}
+              >
+                {slide.title}
+              </h2>
+              <p
+                className="hero-copy-in mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-primary-foreground/85 md:text-lg"
+                style={{ animationDelay: "260ms" }}
+              >
+                {slide.copy}
+              </p>
+              <p
+                className="hero-copy-in mt-4 font-display text-sm font-semibold text-gold-light xl:hidden [@media(max-height:700px)]:hidden"
+                style={{ animationDelay: "340ms" }}
+              >
+                {slide.note ?? slide.hint}
+              </p>
+              <div
+                className="hero-copy-in mt-8 flex flex-wrap gap-3"
+                style={{ animationDelay: "420ms" }}
+              >
+                <Link
+                  href={slide.primary.href}
+                  className="btn btn-gold shadow-[0_12px_30px_-10px_oklch(0.7_0.12_80/0.7)] max-sm:w-full"
+                >
+                  {slide.primary.label} <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link href={slide.secondary.href} className="btn btn-outline-light max-sm:hidden">
+                  {slide.secondary.label}
+                </Link>
+              </div>
+            </div>
+
+            {/* Straight into the catalogue, whatever the slide is about. */}
+            {floors.length > 0 && (
+              <nav aria-label="Shop by floor" className="mt-10 hidden items-center gap-2 lg:flex [@media(max-height:820px)]:mt-7 [@media(max-height:760px)]:!hidden">
+                <span className="mr-2 shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground/60">
+                  Shop by floor
+                </span>
+                <ul className="flex flex-wrap gap-2">
+                  {floors.map((floor) => (
+                    <li key={floor.href}>
+                      <Link
+                        href={floor.href}
+                        className="inline-flex rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-primary-foreground/90 backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-charcoal-dark"
+                      >
+                        {floor.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+
+          {/* The slide's live figure, as a card on wide screens. */}
+          <div
+            key={`card-${run}`}
+            className="hero-copy-in hidden w-72 shrink-0 rounded-2xl border border-white/15 bg-charcoal-dark/50 p-6 shadow-2xl backdrop-blur-md xl:block"
+            style={{ animationDelay: "560ms" }}
+          >
+            <p className="flex items-center justify-between font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold-light">
+              {slide.label}
+              <span className="tabular-nums text-primary-foreground/50">
+                {String(index + 1).padStart(2, "0")}
+              </span>
             </p>
-            <p className="mt-4 font-display text-sm font-semibold text-gold-light md:hidden">
+            <p className="mt-3 text-balance font-display text-2xl font-semibold leading-tight">
               {slide.note ?? slide.hint}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={slide.primary.href} className="btn btn-gold">
-                {slide.primary.label} <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link href={slide.secondary.href} className="btn btn-outline-light max-sm:hidden">
-                {slide.secondary.label}
-              </Link>
-            </div>
+            {slide.note && <p className="mt-2 text-sm text-primary-foreground/65">{slide.hint}</p>}
+            <Link
+              href={slide.primary.href}
+              className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground"
+            >
+              {slide.primary.label}
+              <ArrowRight
+                className="h-4 w-4 text-gold-light transition-transform group-hover:translate-x-1"
+                aria-hidden
+              />
+            </Link>
           </div>
         </div>
       </div>
@@ -282,7 +363,7 @@ export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; headi
           <div
             role="tablist"
             aria-label="Choose a slide"
-            className="grid flex-1 grid-cols-4 gap-2 md:gap-5"
+            className="grid flex-1 grid-cols-4 gap-2 max-md:mr-16 md:gap-5"
           >
             {slides.map((item, position) => {
               const selected = position === index;
@@ -312,9 +393,9 @@ export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; headi
                       style={
                         selected && !reducedMotion
                           ? {
-                            animationDuration: `${HERO_INTERVAL}ms`,
-                            animationPlayState: rotating ? "running" : "paused",
-                          }
+                              animationDuration: `${HERO_INTERVAL}ms`,
+                              animationPlayState: rotating ? "running" : "paused",
+                            }
                           : undefined
                       }
                       onAnimationEnd={selected ? () => go(index + 1) : undefined}
@@ -336,6 +417,30 @@ export function HeroSlider({ slides, heading }: { slides: HeroSlideView[]; headi
                 </button>
               );
             })}
+          </div>
+
+          <div className="mr-16 hidden shrink-0 items-center gap-3 pb-1 md:flex">
+            <p className="font-display text-sm tabular-nums text-primary-foreground/60" aria-hidden>
+              <span className="text-primary-foreground">{String(index + 1).padStart(2, "0")}</span>
+              {" / "}
+              {String(count).padStart(2, "0")}
+            </p>
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              aria-label="Previous slide"
+              className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/30 transition hover:border-primary-foreground hover:bg-primary-foreground hover:text-charcoal-dark"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              aria-label="Next slide"
+              className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/30 transition hover:border-primary-foreground hover:bg-primary-foreground hover:text-charcoal-dark"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </button>
           </div>
         </div>
       </div>

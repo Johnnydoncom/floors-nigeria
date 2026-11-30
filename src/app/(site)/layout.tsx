@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site/header/SiteHeader";
 import { Footer } from "@/components/site/Footer";
 import { ChatWidgetLoader } from "@/components/ai-support/ChatWidgetLoader";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
+import { ImageFallback } from "@/components/site/ImageFallback";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <MobileActionBar />
       </Suspense>
       <ChatWidgetLoader />
+      <ImageFallback />
     </>
   );
 }

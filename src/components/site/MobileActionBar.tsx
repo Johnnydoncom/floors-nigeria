@@ -13,12 +13,17 @@ import { cn } from "@/lib/utils";
 /** Pages with their own controls along the bottom of the screen. */
 const HIDDEN_ON = ["/visualizer", "/room-designer", "/cart", "/checkout"];
 
-/** Height of the bar above the safe area, kept in step with its classes. */
-const BAR_HEIGHT = "4rem";
+/**
+ * Room the floating bar takes above the safe area: its 4rem height plus the
+ * 0.75rem gap below it, kept in step with its classes.
+ */
+const BAR_SPACE = "4.75rem";
 
 /**
  * The phone's tab bar, as in an app: shop, the visualizer, WhatsApp, a call
  * and the cart, one thumb away and always in the same place on every page.
+ * It floats as a dark dock inset from the screen's edges, so it reads as a
+ * control rather than as part of the page, on light sections and dark alike.
  *
  * It publishes its height as `--mobile-bar-offset` on <html>, so other
  * floating controls (the chat launcher) sit above it.
@@ -36,7 +41,7 @@ export function MobileActionBar() {
     const apply = () =>
       root.style.setProperty(
         "--mobile-bar-offset",
-        !hidden && phone.matches ? `calc(${BAR_HEIGHT} + env(safe-area-inset-bottom))` : "0px",
+        !hidden && phone.matches ? `calc(${BAR_SPACE} + env(safe-area-inset-bottom))` : "0px",
       );
     apply();
     phone.addEventListener("change", apply);
@@ -55,9 +60,9 @@ export function MobileActionBar() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-12px_oklch(0.2_0.01_90/0.25)] backdrop-blur-md lg:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden"
     >
-      <ul className="mx-auto grid h-16 max-w-xl grid-cols-5 items-stretch">
+      <ul className="pointer-events-auto mx-auto grid h-16 max-w-md grid-cols-5 items-stretch rounded-2xl bg-charcoal-dark/95 text-primary-foreground shadow-[0_18px_40px_-12px_oklch(0_0_0/0.55),0_2px_8px_oklch(0_0_0/0.25)] ring-1 ring-white/10 backdrop-blur-md">
         <li>
           <BarLink
             href="/products"
@@ -81,9 +86,9 @@ export function MobileActionBar() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full flex-col items-center justify-end pb-1.5 text-[11px] font-semibold"
+            className="group flex h-full flex-col items-center justify-end pb-2 text-[11px] font-semibold text-primary-foreground"
           >
-            <span className="absolute -top-5 grid h-14 w-14 place-items-center rounded-full bg-[#1DAA53] text-white shadow-lg ring-4 ring-background transition group-active:scale-95">
+            <span className="absolute -top-4 grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full bg-[#1DAA53] text-white shadow-[0_10px_24px_-6px_rgb(29_170_83/0.65)] ring-4 ring-charcoal-dark transition group-active:scale-95">
               <WhatsAppIcon className="h-6 w-6" />
             </span>
             WhatsApp
@@ -102,12 +107,12 @@ export function MobileActionBar() {
             type="button"
             onClick={() => cart.setOpen(true)}
             aria-label={`Cart, ${cart.count} item${cart.count === 1 ? "" : "s"}`}
-            className="flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition active:text-foreground"
+            className="flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-primary-foreground/65 transition active:text-primary-foreground"
           >
             <span className="relative">
               <ShoppingBag className="h-5 w-5" aria-hidden />
               {cart.ready && cart.count > 0 && (
-                <span className="absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-charcoal-dark">
+                <span className="absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-charcoal-dark ring-2 ring-charcoal-dark">
                   {cart.count > 99 ? "99+" : cart.count}
                 </span>
               )}
@@ -134,12 +139,15 @@ function BarLink({
   external?: boolean;
 }) {
   const className = cn(
-    "flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition",
-    active ? "text-foreground" : "text-muted-foreground active:text-foreground",
+    "relative flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition",
+    active ? "text-gold-light" : "text-primary-foreground/65 active:text-primary-foreground",
   );
   const content = (
     <>
-      <span className={cn("relative", active && "text-gold")}>{icon}</span>
+      {active && (
+        <span aria-hidden className="absolute top-1.5 h-1 w-1 rounded-full bg-gold-light" />
+      )}
+      <span className="relative">{icon}</span>
       {label}
     </>
   );
