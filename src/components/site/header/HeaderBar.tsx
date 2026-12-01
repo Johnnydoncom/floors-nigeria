@@ -135,14 +135,14 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
             type="button"
             aria-label="Search the catalogue"
             onClick={() => setIsSearchOpen(true)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-muted lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-muted lg:hidden"
           >
             <Search className="h-5 w-5" aria-hidden />
           </button>
 
           <Link
             href="/account"
-            className="hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition hover:bg-muted lg:inline-flex"
+            className="hidden h-8 items-center gap-2 rounded-full px-4 text-sm font-semibold transition hover:bg-muted lg:inline-flex"
           >
             <User className="h-4 w-4" aria-hidden />
             Account
@@ -152,7 +152,7 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
             type="button"
             aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
             onClick={() => cart.setOpen(true)}
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-muted"
+            className="relative inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-muted"
           >
             <ShoppingBag className="h-5 w-5" aria-hidden />
             {cartCount > 0 && (
@@ -162,7 +162,7 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
             )}
           </button>
 
-          <Link href="/contact" className="btn btn-primary ml-2 hidden h-11 px-5 md:inline-flex">
+          <Link href="/contact" className="btn btn-primary ml-2 hidden h-8 px-5 md:inline-flex">
             Get a quote
           </Link>
 
@@ -170,7 +170,7 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
             type="button"
             onClick={() => setIsMobileNavOpen(true)}
             aria-label="Open menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-muted lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-muted lg:hidden"
           >
             <Menu className="h-6 w-6" aria-hidden />
           </button>
@@ -347,5 +347,5 @@ function NavLink({
 }
 
 function noSubscribe() {
-  return () => {};
+  return () => { };
 }
