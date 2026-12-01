@@ -25,8 +25,9 @@ const LeadDialog = dynamic(
  *
  * It sizes itself to its own width (a CSS container), not the screen: in a
  * two-column phone grid a card is ~155px wide and drops to one action, a
- * smaller price and smaller swatches; in a wider column or a homepage rail it
- * shows the full set. `@min-[15rem]:` marks the roomy layout.
+ * smaller price and swatches, and a short "Order" label on the WhatsApp
+ * button; in a wider column or a homepage rail it shows the full set.
+ * `@min-[15rem]:` marks the roomy layout.
  *
  * A client component because picking a colour swaps the photograph and the
  * price in place — the expectation a shopper brings from any modern store, and
@@ -177,46 +178,17 @@ export function ProductCard({
                 : ""}
           </p>
 
+          {/*
+            WhatsApp is how most buyers order, so it is the card's main
+            action at every width. Beside it: a sample (or the details page),
+            and on a roomier card the room visualizer.
+          */}
           <div
             className={cn(
-              // Narrow: the one main action. Roomy: plus room and WhatsApp
-              // (both also a tap away in the phone's tab bar).
-              "mt-3 grid grid-cols-1 gap-2",
-              isFloor
-                ? "@min-[15rem]:grid-cols-[1fr_auto_auto]"
-                : "@min-[15rem]:grid-cols-[1fr_auto]",
+              "mt-3 grid grid-cols-[1fr_auto] gap-2",
+              isFloor && "@min-[15rem]:grid-cols-[1fr_auto_auto]",
             )}
           >
-            {offersSample ? (
-              <button
-                type="button"
-                onClick={() => setIsSampleOpen(true)}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-charcoal px-2 font-display text-xs font-semibold @min-[15rem]:h-10 @min-[15rem]:px-3 @min-[15rem]:text-[13px] text-primary-foreground transition hover:bg-charcoal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-              >
-                <Package className="h-3.5 w-3.5" aria-hidden />
-                Order sample
-              </button>
-            ) : (
-              <Link
-                href={href}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-foreground/15 px-2 font-display text-xs font-semibold @min-[15rem]:h-10 @min-[15rem]:px-4 @min-[15rem]:text-[13px] transition group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-primary-foreground"
-              >
-                View details
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            )}
-
-            {isFloor && (
-              <Link
-                href={roomHref}
-                aria-label={`See ${product.name} in a room`}
-                title="See in my room"
-                className="hidden h-10 w-10 items-center justify-center rounded-md border border-border text-foreground @min-[15rem]:inline-flex transition hover:border-gold hover:bg-gold/10"
-              >
-                <Sparkles className="h-4 w-4" aria-hidden />
-              </Link>
-            )}
-
             <a
               href={whatsAppLink(
                 WHATSAPP_NUMBER,
@@ -229,11 +201,45 @@ export function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Order ${product.name} on WhatsApp`}
-              title="Order on WhatsApp"
-              className="hidden h-10 w-10 items-center justify-center rounded-md border border-border text-[#1DAA53] @min-[15rem]:inline-flex transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              className="inline-flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-md bg-[#1DAA53] px-2 font-display text-xs font-semibold text-white transition hover:bg-[#178F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DAA53] focus-visible:ring-offset-2 @min-[15rem]:h-10 @min-[15rem]:px-3 @min-[15rem]:text-[13px]"
             >
-              <WhatsAppIcon className="h-4 w-4" aria-hidden />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" aria-hidden />
+              <span className="truncate">
+                Order<span className="hidden @min-[20rem]:inline"> on WhatsApp</span>
+              </span>
             </a>
+
+            {offersSample ? (
+              <button
+                type="button"
+                onClick={() => setIsSampleOpen(true)}
+                aria-label={`Order a sample of ${product.name}`}
+                title="Order a sample"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition hover:border-charcoal hover:bg-charcoal hover:text-primary-foreground @min-[15rem]:h-10 @min-[15rem]:w-10"
+              >
+                <Package className="h-4 w-4" aria-hidden />
+              </button>
+            ) : (
+              <Link
+                href={href}
+                aria-label={`View ${product.name}`}
+                title="View details"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-primary-foreground @min-[15rem]:h-10 @min-[15rem]:w-10"
+              >
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
+
+            {isFloor && (
+              <Link
+                href={roomHref}
+                aria-label={`See ${product.name} in a room`}
+                title="See in my room"
+                className="hidden h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition hover:border-gold hover:bg-gold/10 @min-[15rem]:inline-flex"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
       </div>

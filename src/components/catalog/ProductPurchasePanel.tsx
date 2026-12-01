@@ -7,11 +7,15 @@ import { Calculator, Minus, Package, Plus, Ruler, Sparkles, Truck } from "lucide
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCart, unitSymbol } from "@/lib/cart";
-import { naira, number } from "@/lib/format";
+import { naira, number, whatsAppLink } from "@/lib/format";
+import { orderEnquiry, WHATSAPP_NUMBER } from "@/lib/site-contact";
+import { absoluteUrl } from "@/lib/structured-data";
 import type { Product } from "@/lib/api/types";
 import { ProductGallery } from "./ProductGallery";
 import { leadImage, productGallery } from "./gallery/items";
 import { FavoriteButton } from "./FavoriteButton";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { ProductActionBar } from "./ProductActionBar";
 import { OptionPicker } from "./OptionPicker";
 import { useVariantSelection } from "./useVariantSelection";
 import { VisualizerQrButton } from "@/components/visualizer/VisualizerQrButton";
@@ -50,6 +54,10 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
     return isFloor ? choicesForProduct(product).choices : [];
   }, [product]);
   const labels = new Set(variant?.options.map((option) => option.label) ?? []);
+  // The chosen colour/size for an enquiry. A single-variant product names its
+  // variant after itself, which would only repeat the product name.
+  const optionLabels = variant?.options.map((option) => option.label).join(" / ");
+  const variantLabel = optionLabels && optionLabels !== product.name ? optionLabels : null;
   const selectedChoice: TextureChoice | null =
     choices.find((choice) => choice.variantName && labels.has(choice.variantName)) ??
     choices[0] ??
@@ -71,6 +79,43 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
   const packs = coverage
     ? Math.ceil((quantity * (1 + product.waste_percentage / 100)) / coverage)
     : null;
+
+  const canBuy = Boolean(variant?.availability.is_orderable && variant.pricing.effective_price);
+  const buyLabel = !variant?.availability.is_orderable
+    ? "Currently unavailable"
+    : variant.pricing.effective_price
+      ? "Add to cart"
+      : "Price on request";
+
+  const addToCart = () => {
+    if (!variant) return;
+    cart.add({
+      variantId: variant.id,
+      slug: product.slug,
+      name: product.name,
+      variant: variant.name,
+      sku: variant.sku,
+      img: leadImage(media)?.url ?? product.image_url ?? "",
+      unit: variant.pricing.unit,
+      unitLabel: variant.pricing.unit_label,
+      price: variant.pricing.effective_price ?? 0,
+      qty: quantity,
+    });
+    toast.success(`${product.name}${variantLabel ? ` — ${variantLabel}` : ""} added to your cart`, {
+      description: `${quantity} ${unitSymbol(variant.pricing.unit)}.`,
+      action: { label: "View cart", onClick: () => cart.setOpen(true) },
+    });
+  };
+
+  const whatsAppHref = whatsAppLink(
+    WHATSAPP_NUMBER,
+    orderEnquiry({
+      productName: product.name,
+      variantName: variantLabel,
+      areaSqm: quantity,
+      url: absoluteUrl(`/product/${product.slug}`),
+    }),
+  );
 
   return (
     <>
@@ -189,33 +234,22 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
             <Button
               size="lg"
               className="h-12 w-full rounded-none"
-              disabled={!variant?.availability.is_orderable || !variant.pricing.effective_price}
-              onClick={() => {
-                if (!variant) return;
-                cart.add({
-                  variantId: variant.id,
-                  slug: product.slug,
-                  name: product.name,
-                  variant: variant.name,
-                  sku: variant.sku,
-                  img: leadImage(media)?.url ?? product.image_url ?? "",
-                  unit: variant.pricing.unit,
-                  unitLabel: variant.pricing.unit_label,
-                  price: variant.pricing.effective_price ?? 0,
-                  qty: quantity,
-                });
-                toast.success(`${product.name} — ${variant.name} added to your cart`, {
-                  description: `${quantity} ${unitSymbol(variant.pricing.unit)}.`,
-                  action: { label: "View cart", onClick: () => cart.setOpen(true) },
-                });
-              }}
+              disabled={!canBuy}
+              onClick={addToCart}
             >
-              {!variant?.availability.is_orderable
-                ? "Currently unavailable"
-                : variant.pricing.effective_price
-                  ? "Add to cart"
-                  : "Price on request"}
+              {buyLabel}
             </Button>
+
+            {/* Most buyers order by WhatsApp: the colour, area and link go with it. */}
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 w-full items-center justify-center gap-2 bg-[#1DAA53] font-display text-sm font-semibold text-white transition hover:bg-[#178F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DAA53] focus-visible:ring-offset-2"
+            >
+              <WhatsAppIcon className="h-5 w-5" aria-hidden />
+              Order on WhatsApp
+            </a>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="flex gap-2">
@@ -306,6 +340,15 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
           designNote=""
         />
       )}
+
+      <ProductActionBar
+        price={price}
+        unitLabel={variant?.pricing.unit_label ?? null}
+        canBuy={canBuy}
+        buyLabel={buyLabel}
+        onAddToCart={addToCart}
+        whatsAppHref={whatsAppHref}
+      />
     </>
   );
 }

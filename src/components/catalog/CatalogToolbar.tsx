@@ -12,6 +12,10 @@ import { useFilterNavigation } from "./useFilterNavigation";
 
 /**
  * Search, sort and the mobile filter drawer (§7, §32).
+ *
+ * Phones get no search box here: the header's search is one tap away and a
+ * second one cost a row above the products. A search already applied shows
+ * as a chip instead, so it can still be seen and cleared.
  */
 export function CatalogToolbar({
   options,
@@ -39,8 +43,8 @@ export function CatalogToolbar({
   const activeSort = searchParams.get("sort") ?? "newest";
 
   return (
-    // Phones: search, then one row of count · sort · filters. From `sm` the
-    // count drops to its own line under the controls.
+    // Phones: one row of count · sort · filters. From `sm` the search box
+    // leads, and the count drops to its own line under the controls.
     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
       <form
         role="search"
@@ -48,7 +52,7 @@ export function CatalogToolbar({
           event.preventDefault();
           set("q", term.trim() || null);
         }}
-        className="relative w-full sm:w-auto sm:min-w-[220px] sm:flex-1"
+        className="relative hidden sm:block sm:min-w-[220px] sm:flex-1"
       >
         <Search
           className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -77,6 +81,24 @@ export function CatalogToolbar({
         )}
       </form>
 
+      {paramTerm && (
+        <button
+          type="button"
+          onClick={() => {
+            setTerm("");
+            set("q", null);
+          }}
+          aria-label={`Clear search for ${paramTerm}`}
+          className="order-1 inline-flex h-9 max-w-full items-center gap-2 rounded-full border border-border bg-background pl-3.5 pr-2.5 text-sm sm:hidden"
+        >
+          <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="truncate">
+            Results for <strong className="font-semibold">&ldquo;{paramTerm}&rdquo;</strong>
+          </span>
+          <X className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        </button>
+      )}
+
       <div className="order-3 flex items-center gap-2 sm:order-2">
         <label htmlFor="catalog-sort" className="sr-only">
           Sort products
@@ -85,7 +107,7 @@ export function CatalogToolbar({
           id="catalog-sort"
           value={activeSort}
           onChange={(event) => set("sort", event.target.value)}
-          className="h-10 max-w-[9.5rem] rounded-md border border-border bg-background px-2 text-sm outline-none sm:max-w-none sm:px-3 focus-visible:ring-2 focus-visible:ring-gold"
+          className="h-10 max-w-[8rem] rounded-md border border-border bg-background px-2 text-sm outline-none sm:max-w-none sm:px-3 focus-visible:ring-2 focus-visible:ring-gold"
         >
           {options.sorts.map((sort) => (
             <option key={sort} value={sort}>
@@ -114,7 +136,7 @@ export function CatalogToolbar({
 
       <p
         aria-live="polite"
-        className="order-2 min-w-0 flex-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:order-3 sm:w-full sm:flex-none"
+        className="order-2 min-w-0 flex-1 whitespace-nowrap font-mono text-xs text-muted-foreground sm:text-[11px] sm:uppercase sm:tracking-[0.18em] sm:order-3 sm:w-full sm:flex-none"
       >
         {isPending ? "Updating results…" : `${resultCount} product${resultCount === 1 ? "" : "s"}`}
       </p>

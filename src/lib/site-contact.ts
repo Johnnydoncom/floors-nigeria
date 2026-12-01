@@ -22,16 +22,28 @@ export const SHOWROOM_EMAIL = process.env.NEXT_PUBLIC_SHOWROOM_EMAIL ?? HEAD_OFF
 export function orderEnquiry({
   productName,
   variantName,
+  areaSqm,
   url,
 }: {
   productName: string;
   variantName?: string | null;
+  /** The area the shopper entered on the product page, when they did. */
+  areaSqm?: number | null;
   url?: string;
 }): string {
   const finish = variantName ? ` in ${variantName}` : "";
+  const area = areaSqm ? ` for about ${areaSqm} m²` : "";
   const link = url ? `\n${url}` : "";
 
-  return `Hello Floor Nigeria, I would like to order ${productName}${finish}. Please send me a price and delivery details.${link}`;
+  return `Hello Floor Nigeria, I would like to order ${productName}${finish}${area}. Please send me a price and delivery details.${link}`;
+}
+
+/**
+ * A general enquiry that says which page the visitor was reading, so the
+ * consultant answering on WhatsApp starts with the same context.
+ */
+export function pageEnquiry(url: string): string {
+  return `Hello Floor Nigeria, I would like a flooring quote.\nI'm looking at: ${url}`;
 }
 
 /**

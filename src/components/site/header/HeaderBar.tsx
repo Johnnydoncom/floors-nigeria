@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Menu, Search, ShoppingBag, Sparkles, User } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { useCart } from "@/lib/cart";
@@ -58,6 +58,14 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const cart = useCart();
+  // The header streams in after the cart has read storage, so its first
+  // render must still match the server's empty cart; the count follows.
+  const hydrated = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
+  const cartCount = hydrated ? cart.count : 0;
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -142,14 +150,14 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
 
           <button
             type="button"
-            aria-label={`Cart, ${cart.count} item${cart.count === 1 ? "" : "s"}`}
+            aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
             onClick={() => cart.setOpen(true)}
             className="relative inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-muted"
           >
             <ShoppingBag className="h-5 w-5" aria-hidden />
-            {cart.count > 0 && (
+            {cartCount > 0 && (
               <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 font-mono text-[10px] font-semibold text-charcoal-dark">
-                {cart.count}
+                {cartCount}
               </span>
             )}
           </button>
@@ -336,4 +344,8 @@ function NavLink({
       />
     </Link>
   );
+}
+
+function noSubscribe() {
+  return () => {};
 }

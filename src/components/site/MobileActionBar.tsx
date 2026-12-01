@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Home, LayoutGrid, Menu, Sparkles } from "lucide-react";
 import WhatsAppIcon from "@/components/catalog/WhatsAppIcon";
 import { whatsAppLink } from "@/lib/format";
 import { openMobileMenu } from "@/lib/mobile-menu";
-import { WHATSAPP_NUMBER } from "@/lib/site-contact";
+import { pageEnquiry, WHATSAPP_NUMBER } from "@/lib/site-contact";
+import { absoluteUrl } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
-/** Pages with their own controls along the bottom of the screen. */
-const HIDDEN_ON = ["/visualizer", "/room-designer", "/cart", "/checkout"];
+/**
+ * Pages with their own controls along the bottom of the screen. A product
+ * page has its own buy bar (components/catalog/ProductActionBar).
+ */
+const HIDDEN_ON = ["/visualizer", "/room-designer", "/cart", "/checkout", "/product"];
 
 /** Height of the bar above the safe area, kept in step with its classes. */
 const BAR_HEIGHT = "4rem";
@@ -84,20 +88,21 @@ function useScrollTuck(enabled: boolean): { tucked: boolean; scrolled: boolean }
  */
 export function MobileActionBar() {
   const pathname = usePathname();
+  const query = useSearchParams().toString();
 
   const hidden = HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   const { tucked, scrolled } = useScrollTuck(!hidden);
 
-  // Let the chat launcher and other floating controls clear the bar.
+  // Let the chat launcher and other floating controls clear the bar. While
+  // hidden it leaves the offset alone: the page's own bar may be setting it.
   useEffect(() => {
+    if (hidden) return;
     const root = document.documentElement;
     const phone = window.matchMedia("(max-width: 1023px)");
     const apply = () =>
       root.style.setProperty(
         "--mobile-bar-offset",
-        !hidden && !tucked && phone.matches
-          ? `calc(${BAR_HEIGHT} + env(safe-area-inset-bottom))`
-          : "0px",
+        !tucked && phone.matches ? `calc(${BAR_HEIGHT} + env(safe-area-inset-bottom))` : "0px",
       );
     apply();
     phone.addEventListener("change", apply);
@@ -144,9 +149,11 @@ export function MobileActionBar() {
         </li>
         <li className="relative">
           <a
+            // The message names the page being read, so the consultant
+            // sees the same floor or section the visitor is asking about.
             href={whatsAppLink(
               WHATSAPP_NUMBER,
-              "Hello Floor Nigeria, I would like a flooring quote.",
+              pageEnquiry(absoluteUrl(query ? `${pathname}?${query}` : pathname)),
             )}
             target="_blank"
             rel="noopener noreferrer"

@@ -12,7 +12,7 @@ const SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
 /** Only offered from a visitor's second visit: a first visit is for the floors. */
 const MIN_VISITS = 2;
 /** Pages where a card over the bottom of the screen would be in the way. */
-const QUIET_ON = ["/visualizer", "/room-designer", "/cart", "/checkout"];
+const QUIET_ON = ["/visualizer", "/room-designer", "/cart", "/checkout", "/product"];
 
 /**
  * Turns the storefront into an installable app: registers the service worker

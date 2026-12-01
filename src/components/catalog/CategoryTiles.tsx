@@ -16,7 +16,7 @@ export async function CategoryTiles() {
 
   return (
     <nav aria-label="Shop by material">
-      <ul className="-mx-5 flex snap-x scroll-px-5 gap-2.5 overflow-x-auto px-5 pb-1 scrollbar-none sm:mx-0 sm:gap-3 sm:px-0 sm:pb-2 sm:[scrollbar-width:thin]">
+      <ul className="flex snap-x gap-2.5 overflow-x-auto pb-1 scrollbar-none sm:gap-3 sm:pb-2 sm:[scrollbar-width:thin]">
         {categories.map((category) => (
           <li key={category.slug} className="w-[4.5rem] shrink-0 snap-start sm:w-40">
             <Link href={categoryHref(category.slug)} className="group block">
