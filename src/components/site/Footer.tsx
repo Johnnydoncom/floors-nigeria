@@ -217,7 +217,7 @@ export async function Footer() {
         </div>
 
         {/* What every order comes with. */}
-        <ul className="mt-12 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 sm:grid-cols-3 lg:mt-14 lg:grid-cols-5 lg:gap-6">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-14 lg:grid-cols-5 lg:gap-6 lg:border-t lg:border-white/10 lg:pt-8">
           {ASSURANCES.map(({ icon: Icon, title, note }) => (
             <li
               key={title}
