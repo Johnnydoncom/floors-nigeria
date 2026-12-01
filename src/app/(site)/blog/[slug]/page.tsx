@@ -86,12 +86,8 @@ export default async function ArticlePage({ params }: PageProps) {
             >
               {post.category.name}
             </Link>
-            <h1 className="mt-3 font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
-              {post.title}
-            </h1>
-            {post.excerpt && (
-              <p className="mt-5 text-lg text-muted-foreground text-pretty">{post.excerpt}</p>
-            )}
+            <h1 className="mt-3 type-display">{post.title}</h1>
+            {post.excerpt && <p className="mt-5 type-lead text-muted-foreground">{post.excerpt}</p>}
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span>By {post.author}</span>
               {post.published_at && (
@@ -190,9 +186,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
       {floors.length > 0 && (
         <section className="container-fluid pb-16">
-          <h2 className="font-display text-2xl tracking-tight md:text-3xl">
-            Floors in this article
-          </h2>
+          <h2 className="type-h3">Floors in this article</h2>
           <div className="mt-8 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
             {floors.map((category) => (
               <FloorCard
@@ -211,9 +205,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <section className="border-t border-border bg-surface py-16 md:py-20">
           <div className="container-fluid">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-2xl tracking-tight md:text-3xl">
-                More {post.category.name.toLowerCase()}
-              </h2>
+              <h2 className="type-h3">More {post.category.name.toLowerCase()}</h2>
               <Link
                 href={`/blog/category/${post.category.slug}`}
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold hover:text-gold"

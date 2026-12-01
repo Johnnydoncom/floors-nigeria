@@ -27,7 +27,7 @@ export function CategoryDescription({ title, text }: { title: string; text?: str
     <section className="border-t border-border bg-surface">
       <div className="container-fluid py-14">
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl tracking-tight">About {title}</h2>
+          <h2 className="type-h3">About {title}</h2>
 
           <RichText text={opening} className="mt-6" />
 

@@ -328,7 +328,7 @@ export function FloorFinder() {
         </span>
       </div>
 
-      <h2 className="font-display text-3xl tracking-tight md:text-4xl">{step.title}</h2>
+      <h2 className="type-h2">{step.title}</h2>
       <p className="mt-2 text-muted-foreground">{step.subtitle}</p>
 
       <div
@@ -432,7 +432,7 @@ function Results({
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">Your recommendations</p>
-          <h2 className="mt-2 font-display text-3xl tracking-tight md:text-4xl">
+          <h2 className="mt-2 type-h2">
             {weak ? "Closest matches we have online" : "Floors that fit your space"}
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">For a {data.summary}.</p>

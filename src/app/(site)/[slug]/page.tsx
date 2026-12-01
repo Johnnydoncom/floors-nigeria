@@ -62,12 +62,8 @@ export default async function ContentPageRoute({ params }: PageProps) {
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <div className="mx-auto max-w-3xl">
           {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
-          <h1 className="mt-4 font-display text-4xl tracking-tight text-balance md:text-6xl">
-            {page.title}
-          </h1>
-          {page.excerpt && (
-            <p className="mt-5 text-lg text-muted-foreground text-pretty">{page.excerpt}</p>
-          )}
+          <h1 className="mt-4 type-display">{page.title}</h1>
+          {page.excerpt && <p className="mt-5 type-lead text-muted-foreground">{page.excerpt}</p>}
           {page.updated_at && (
             <p className="mt-4 text-xs text-muted-foreground">
               Last updated <time dateTime={page.updated_at}>{formatDate(page.updated_at)}</time>
@@ -119,7 +115,7 @@ export default async function ContentPageRoute({ params }: PageProps) {
       <section className="border-t border-border bg-surface py-14">
         <div className="container-fluid flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <div>
-            <h2 className="font-display text-2xl tracking-tight">Still have a question?</h2>
+            <h2 className="type-h3">Still have a question?</h2>
             <p className="mt-1 text-muted-foreground">
               Our consultants answer by phone, WhatsApp and email.
             </p>

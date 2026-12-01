@@ -57,7 +57,7 @@ export default function Collections() {
       <section className="pt-header md:pt-[calc(var(--header-height)+2rem)] container-fluid">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-gold">Collections</p>
-          <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight max-w-3xl text-balance">
+          <h1 className="mt-4 type-display max-w-3xl">
             Curated by architects, chosen by connoisseurs.
           </h1>
         </Reveal>

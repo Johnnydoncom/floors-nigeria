@@ -29,10 +29,8 @@ export function JournalIndex({
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <Reveal>
           <p className="eyebrow">Journal</p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-tight text-balance md:text-7xl">
-            {title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>
+          <h1 className="mt-4 max-w-3xl type-display">{title}</h1>
+          <p className="mt-5 max-w-2xl type-lead text-muted-foreground">{intro}</p>
         </Reveal>
 
         {list.categories.length > 0 && (

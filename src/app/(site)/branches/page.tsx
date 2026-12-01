@@ -67,11 +67,11 @@ export default function BranchesPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow">Branches &amp; showrooms</p>
-            <h1 className="mt-4 max-w-4xl font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
+            <h1 className="mt-4 max-w-4xl type-display">
               Visit a Floor Nigeria showroom near you.
             </h1>
           </div>
-          <p className="max-w-xl text-lg text-muted-foreground text-pretty lg:col-span-4">
+          <p className="max-w-xl type-lead text-muted-foreground lg:col-span-4">
             From our head office in Ikeja to showrooms across Nigeria — and in Accra, Lomé and
             Cotonou. See floors in person, get a quote, and arrange delivery from the branch closest
             to your site.
@@ -137,10 +137,7 @@ export default function BranchesPage() {
         <div className="container-fluid grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <p className="eyebrow text-gold-light">Head office</p>
-            <h2
-              id="head-office"
-              className="mt-4 font-display text-3xl tracking-tight text-balance md:text-5xl"
-            >
+            <h2 id="head-office" className="mt-4 type-h2">
               Ikeja, Lagos
             </h2>
             <p className="mt-4 max-w-md text-primary-foreground/60 text-pretty">
@@ -234,10 +231,7 @@ export default function BranchesPage() {
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow">Branch locator</p>
-              <h2
-                id="locator-heading"
-                className="mt-3 font-display text-3xl tracking-tight md:text-5xl"
-              >
+              <h2 id="locator-heading" className="mt-3 type-h2">
                 Find your nearest branch
               </h2>
             </div>
@@ -257,9 +251,7 @@ export default function BranchesPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="eyebrow">Outside our cities?</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight text-balance md:text-4xl">
-                We deliver and install nationwide.
-              </h2>
+              <h2 className="mt-3 type-h2">We deliver and install nationwide.</h2>
               <p className="mt-3 max-w-xl text-muted-foreground text-pretty">
                 Send us your floor plan or room sizes and we&apos;ll cost the job, then arrange
                 delivery and installation from the nearest branch.

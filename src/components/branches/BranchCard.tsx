@@ -70,7 +70,7 @@ export function BranchCard({
         )}
       </div>
 
-      <h3 className="mt-5 font-display text-2xl tracking-tight">{branch.name}</h3>
+      <h3 className="mt-5 type-h3">{branch.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">
         {branch.area === branch.city ? branch.state : `${branch.area} · ${branch.city}`}
       </p>

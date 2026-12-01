@@ -15,7 +15,7 @@ export default function CartPage() {
     <div className="pt-header pb-24">
       <div className="container-fluid">
         <p className="eyebrow">Cart</p>
-        <h1 className="mt-3 font-display text-4xl tracking-tight md:text-5xl">Your cart</h1>
+        <h1 className="mt-3 type-h1">Your cart</h1>
 
         <CartView />
       </div>

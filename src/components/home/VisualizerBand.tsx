@@ -26,13 +26,10 @@ export async function VisualizerBand() {
       */}
       <div className="container-fluid grid grid-cols-1 gap-8 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
         <div className="lg:col-span-5 lg:row-start-1 lg:self-end">
-          <h2
-            id="home-visualizer"
-            className="text-balance font-display text-[1.9rem] leading-[1.1] tracking-[-0.02em] md:text-[2.6rem]"
-          >
+          <h2 id="home-visualizer" className="type-h2">
             Try a floor in the room before it&apos;s laid
           </h2>
-          <p className="mt-4 max-w-md leading-relaxed text-primary-foreground/70 md:text-lg">
+          <p className="mt-4 max-w-md type-lead text-primary-foreground/70">
             Our room visualizer lays any floor in the catalogue at its real plank size, with the
             room&apos;s own light and shadow.
           </p>

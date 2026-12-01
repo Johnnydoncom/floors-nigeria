@@ -24,9 +24,7 @@ export function CatalogError({
     <section className="container-fluid grid min-h-[60vh] place-items-center py-24 text-center">
       <div className="max-w-md">
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">Catalogue</p>
-        <h1 className="mt-4 font-display text-3xl tracking-tight">
-          We could not load the catalogue.
-        </h1>
+        <h1 className="mt-4 type-h1">We could not load the catalogue.</h1>
         <p className="mt-4 text-muted-foreground">
           This is usually temporary. Try again, and if it persists our team is on WhatsApp.
         </p>

@@ -22,7 +22,7 @@ export default function About() {
       <section className="pt-header md:pt-[calc(var(--header-height)+3rem)] container-fluid">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-gold">About</p>
-          <h1 className="mt-4 font-display text-5xl md:text-8xl tracking-tight max-w-5xl text-balance">
+          <h1 className="mt-4 type-display max-w-5xl">
             We build the surface every serious building depends on.
           </h1>
         </Reveal>
@@ -46,14 +46,9 @@ export default function About() {
       <section className="container-fluid py-24 grid md:grid-cols-12 gap-10">
         <Reveal className="md:col-span-5">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-gold">Our story</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl tracking-tight text-balance">
-            A house built on obsession.
-          </h2>
+          <h2 className="mt-3 type-h2">A house built on obsession.</h2>
         </Reveal>
-        <Reveal
-          delay={0.1}
-          className="md:col-span-7 space-y-6 text-lg text-muted-foreground text-pretty"
-        >
+        <Reveal delay={0.1} className="md:col-span-7 space-y-6 type-lead text-muted-foreground">
           <p>
             Founded in Lagos in 2013, Floors NG began as a five-person specification studio
             importing engineered oak for a single Ikoyi villa. Twelve years later we operate{" "}
@@ -104,10 +99,8 @@ export default function About() {
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-6">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-gold">Craft</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl tracking-tight">
-            Signed off by a named partner. Every time.
-          </h2>
-          <p className="mt-6 text-muted-foreground text-lg">
+          <h2 className="mt-3 type-h2">Signed off by a named partner. Every time.</h2>
+          <p className="mt-6 text-muted-foreground type-lead">
             No junior specifiers, no anonymous project managers. When you engage Floors NG, you get
             a partner whose name is on the certificate of practical completion.
           </p>

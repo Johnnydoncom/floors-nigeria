@@ -45,10 +45,10 @@ export default function ContactPage() {
 
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <p className="eyebrow">Contact</p>
-        <h1 className="mt-4 max-w-4xl font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
+        <h1 className="mt-4 max-w-4xl type-display">
           Book a consultation. Leave with a costed proposal.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-5 max-w-2xl type-lead text-muted-foreground">
           Tell us about the space and a specifier will call within one working day — free site
           surveys across Lagos, and remote consultations nationwide.
         </p>

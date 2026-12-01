@@ -32,10 +32,8 @@ export default function FloorFinderPage() {
 
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <p className="eyebrow">Find my floor</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
-          Five taps to the right floor.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <h1 className="mt-4 max-w-3xl type-display">Five taps to the right floor.</h1>
+        <p className="mt-5 max-w-2xl type-lead text-muted-foreground">
           Tell us about the space and how it&apos;s used. We&apos;ll match you with the floors we
           stock that suit it best, and say why.
         </p>

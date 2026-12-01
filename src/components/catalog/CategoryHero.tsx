@@ -63,9 +63,7 @@ export function CategoryHero({
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
               {eyebrow}
             </p>
-            <h1 className="mt-1 text-balance font-display text-3xl tracking-tight md:text-4xl">
-              {title}
-            </h1>
+            <h1 className="mt-1 type-h1">{title}</h1>
             {lede && (
               <p className="mt-2 line-clamp-2 text-base leading-relaxed text-muted-foreground">
                 {lede}

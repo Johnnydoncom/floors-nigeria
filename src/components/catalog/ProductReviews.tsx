@@ -14,7 +14,7 @@ export function ProductReviews({
   return (
     <section className="container-fluid border-t border-border py-14">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="font-display text-2xl tracking-tight">Customer reviews</h2>
+        <h2 className="type-h3">Customer reviews</h2>
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <Stars value={Math.round(rating.average)} />
           {rating.average.toFixed(1)} out of 5 · {rating.count} review

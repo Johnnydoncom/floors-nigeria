@@ -74,6 +74,14 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
+  // Installed on iOS (Share → Add to Home Screen): opens full screen, no
+  // Safari toolbar. "default" keeps the status bar above the page rather
+  // than over the header.
+  appleWebApp: {
+    capable: true,
+    title: "Floors NG",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
@@ -87,9 +95,6 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" className={`${montserrat.variable} ${nunitoSans.variable}`}>
-      <head>
-        <meta name="apple-mobile-web-app-title" content="Floors NG" />
-      </head>
       <body>
         <CartProvider>
           {/* 

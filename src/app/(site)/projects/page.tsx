@@ -35,10 +35,10 @@ export default async function Projects() {
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <Reveal>
           <p className="eyebrow">Portfolio</p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl tracking-tight text-balance md:text-7xl">
+          <h1 className="mt-4 max-w-4xl type-display">
             Specified for the country&apos;s most demanding buildings.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-6 max-w-2xl type-lead text-muted-foreground">
             Selected commissions across hospitality, commercial and private residential.
           </p>
         </Reveal>
@@ -71,7 +71,7 @@ export default async function Projects() {
         <div className="container-fluid flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="eyebrow text-gold-light">Planning a project?</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight md:text-4xl">
+            <h2 className="mt-3 max-w-xl type-h2">
               Tell us about the space and we&apos;ll specify, supply and install it.
             </h2>
           </div>

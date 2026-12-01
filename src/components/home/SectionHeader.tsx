@@ -21,16 +21,13 @@ export function SectionHeader({
   return (
     <div className={cn("flex flex-wrap items-end justify-between gap-x-10 gap-y-4", className)}>
       <div className="max-w-2xl">
-        <h2
-          id={id}
-          className="text-balance font-display text-[1.9rem] leading-[1.1] tracking-[-0.02em] md:text-[2.6rem]"
-        >
+        <h2 id={id} className="type-h2">
           {title}
         </h2>
         {lead && (
           <p
             className={cn(
-              "mt-3 max-w-xl text-pretty leading-relaxed md:text-lg",
+              "type-lead mt-3 max-w-xl",
               tone === "dark" ? "text-primary-foreground/70" : "text-muted-foreground",
             )}
           >

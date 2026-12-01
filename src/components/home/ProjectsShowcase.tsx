@@ -35,7 +35,7 @@ export async function ProjectsShowcase() {
           </div>
           <div className="mt-5 flex items-start justify-between gap-6">
             <div>
-              <h3 className="font-display text-2xl font-semibold tracking-tight group-hover:underline group-hover:underline-offset-4">
+              <h3 className="type-h3 group-hover:underline group-hover:underline-offset-4">
                 {lead.title}
               </h3>
               <p className="mt-1 text-muted-foreground">{facts(lead)}</p>

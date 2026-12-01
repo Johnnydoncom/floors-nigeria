@@ -7,6 +7,7 @@ import { ChevronDown, Menu, Search, ShoppingBag, Sparkles, User } from "lucide-r
 import { Logo } from "@/components/site/Logo";
 import { useCart } from "@/lib/cart";
 import type { NavigationData } from "@/lib/api/navigation";
+import { OPEN_MOBILE_MENU_EVENT } from "@/lib/mobile-menu";
 import { cn } from "@/lib/utils";
 import { CartDrawer } from "./CartDrawer";
 import { HeaderSearch } from "./HeaderSearch";
@@ -75,6 +76,13 @@ export function HeaderBar({ navigation }: { navigation: NavigationData }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // The Menu tab in the phone's bottom bar opens the same drawer.
+  useEffect(() => {
+    const open = () => setIsMobileNavOpen(true);
+    window.addEventListener(OPEN_MOBILE_MENU_EVENT, open);
+    return () => window.removeEventListener(OPEN_MOBILE_MENU_EVENT, open);
   }, []);
 
   // Navigating closes every menu. Adjusted during render rather than in an

@@ -9,7 +9,7 @@ export function ProductSpecifications({ groups }: { groups: SpecificationGroup[]
 
   return (
     <section className="container-fluid border-t border-border py-14">
-      <h2 className="font-display text-2xl tracking-tight">Specifications</h2>
+      <h2 className="type-h3">Specifications</h2>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {groups.map((group) => (

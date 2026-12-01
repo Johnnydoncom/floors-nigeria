@@ -38,7 +38,7 @@ export function AddressBook({ addresses }: { addresses: Address[] }) {
     <>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl tracking-tight">Addresses</h2>
+          <h2 className="type-h3">Addresses</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             The homes and sites we deliver to and install at. Keep a site contact on each so our
             crew can reach someone on the day.

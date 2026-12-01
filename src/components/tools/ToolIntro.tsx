@@ -28,9 +28,7 @@ export function ToolGuide({
     <section className="border-t border-border bg-surface">
       <div className="container-fluid py-10 lg:py-14">
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 max-w-3xl text-balance font-display text-2xl tracking-tight md:text-3xl">
-          {title}
-        </h2>
+        <h2 className="mt-2 max-w-3xl type-h3">{title}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{description}</p>
 
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">

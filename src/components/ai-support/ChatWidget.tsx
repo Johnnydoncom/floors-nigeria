@@ -537,6 +537,8 @@ export default function ChatWidget() {
           )}
           style={themeColor ? { backgroundColor: themeColor } : undefined}
           aria-label="Chat with Floor Nigeria"
+          data-floating
+          data-launcher
         >
           <svg
             width="24"

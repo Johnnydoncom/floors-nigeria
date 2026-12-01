@@ -75,7 +75,7 @@ export default async function RoomPage({ params, searchParams }: PageProps) {
       {floors.length > 0 && (
         <section className="container-fluid pt-12" aria-labelledby="room-floors">
           <p className="eyebrow">Recommended</p>
-          <h2 id="room-floors" className="mt-3 font-display text-2xl tracking-tight md:text-3xl">
+          <h2 id="room-floors" className="mt-3 type-h3">
             Floors for the {room.name.toLowerCase()}
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">

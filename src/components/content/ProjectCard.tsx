@@ -56,7 +56,7 @@ export function ProjectCard({
         </div>
         <div className="md:col-span-5">
           <p className="eyebrow">{kicker}</p>
-          <Heading className="mt-2 font-display text-3xl tracking-tight transition group-hover:text-gold md:text-5xl">
+          <Heading className="type-h2 mt-2 transition group-hover:text-gold">
             {project.title}
           </Heading>
           {place && (

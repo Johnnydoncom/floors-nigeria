@@ -91,7 +91,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
             {variant && <span className="ml-2 text-foreground/60">SKU {variant.sku}</span>}
           </p>
 
-          <h1 className="mt-3 font-display text-3xl tracking-tight md:text-4xl">{product.name}</h1>
+          <h1 className="mt-3 type-h1">{product.name}</h1>
 
           {product.short_description && (
             <p className="mt-3 text-muted-foreground">{product.short_description}</p>

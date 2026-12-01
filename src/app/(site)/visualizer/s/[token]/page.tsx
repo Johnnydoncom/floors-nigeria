@@ -39,7 +39,7 @@ export default async function SharedVisualizationPage({ params }: PageProps) {
         <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
           Shared visualisation
         </p>
-        <h1 className="mt-2 font-display text-3xl tracking-tight md:text-4xl">
+        <h1 className="mt-2 type-h1">
           {product ? `${product.name} in this room` : "A room, visualised"}
         </h1>
 
@@ -141,7 +141,7 @@ function ExpiredLink() {
         <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
           Shared visualisation
         </p>
-        <h1 className="mt-3 font-display text-3xl tracking-tight">This link no longer works.</h1>
+        <h1 className="mt-3 type-h1">This link no longer works.</h1>
         <p className="mt-4 text-muted-foreground">
           The visualisation may have been deleted, or the link copied incompletely. You can make
           your own in a couple of minutes.

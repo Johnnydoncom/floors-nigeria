@@ -79,7 +79,7 @@ export function RoomPreview({
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
             See it in a room
           </p>
-          <h2 id="room-preview-title" className="mt-1 font-display text-2xl tracking-tight">
+          <h2 id="room-preview-title" className="mt-1 type-h3">
             {name}, laid in a real room
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

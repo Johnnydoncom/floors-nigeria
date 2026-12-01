@@ -110,10 +110,8 @@ export default async function BranchPage({ params }: PageProps) {
               {KIND_LABELS[branch.kind]} ·{" "}
               {branch.country === "NG" ? region.name : COUNTRIES[branch.country]}
             </p>
-            <h1 className="mt-4 font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
-              {branchTitle(branch)}
-            </h1>
-            <p className="mt-3 text-lg text-muted-foreground">
+            <h1 className="mt-4 type-display">{branchTitle(branch)}</h1>
+            <p className="mt-3 type-lead text-muted-foreground">
               {place(branch)}
               {branch.city !== branch.state && `, ${branch.state}`}
             </p>
@@ -241,7 +239,7 @@ export default async function BranchPage({ params }: PageProps) {
           <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow">{neighbours.length > 0 ? region.name : "Head office"}</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight md:text-4xl">
+              <h2 className="mt-3 type-h2">
                 {neighbours.length > 0 ? `More Floor Nigeria in ${region.name}` : "Our head office"}
               </h2>
             </div>

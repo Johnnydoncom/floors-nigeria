@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { LayoutGrid, Phone, ShoppingBag, Sparkles } from "lucide-react";
+import { Home, LayoutGrid, Menu, Sparkles } from "lucide-react";
 import WhatsAppIcon from "@/components/catalog/WhatsAppIcon";
-import { useCart } from "@/lib/cart";
 import { whatsAppLink } from "@/lib/format";
-import { SHOWROOM_PHONE, WHATSAPP_NUMBER } from "@/lib/site-contact";
+import { openMobileMenu } from "@/lib/mobile-menu";
+import { WHATSAPP_NUMBER } from "@/lib/site-contact";
 import { cn } from "@/lib/utils";
 
 /** Pages with their own controls along the bottom of the screen. */
@@ -72,8 +72,9 @@ function useScrollTuck(enabled: boolean): { tucked: boolean; scrolled: boolean }
 }
 
 /**
- * The phone's tab bar, as in an app: shop, the visualizer, WhatsApp, a call
- * and the cart, one thumb away on every page. A light bar fixed flush to the
+ * The phone's tab bar, as in an app: home, shop, WhatsApp, the visualizer and
+ * the full menu, one thumb away on every page. The cart stays in the header,
+ * with its count, and a call is the first thing in the menu. A light bar fixed flush to the
  * bottom edge; it slides away while the page is scrolled down and returns on
  * the way back up (see {@link useScrollTuck}).
  *
@@ -83,7 +84,6 @@ function useScrollTuck(enabled: boolean): { tucked: boolean; scrolled: boolean }
  */
 export function MobileActionBar() {
   const pathname = usePathname();
-  const cart = useCart();
 
   const hidden = HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   const { tucked, scrolled } = useScrollTuck(!hidden);
@@ -128,17 +128,18 @@ export function MobileActionBar() {
       <ul className="mx-auto grid h-16 max-w-xl grid-cols-5 items-stretch">
         <li>
           <BarLink
-            href="/products"
-            label="Shop"
-            active={isShop}
-            icon={<LayoutGrid className="h-5 w-5" aria-hidden />}
+            href="/"
+            label="Home"
+            active={pathname === "/"}
+            icon={<Home className="h-5 w-5" aria-hidden />}
           />
         </li>
         <li>
           <BarLink
-            href="/visualizer"
-            label="Visualizer"
-            icon={<Sparkles className="h-5 w-5" aria-hidden />}
+            href="/products"
+            label="Shop"
+            active={isShop}
+            icon={<LayoutGrid className="h-5 w-5" aria-hidden />}
           />
         </li>
         <li className="relative">
@@ -159,28 +160,21 @@ export function MobileActionBar() {
         </li>
         <li>
           <BarLink
-            href={`tel:${SHOWROOM_PHONE}`}
-            label="Call"
-            external
-            icon={<Phone className="h-5 w-5" aria-hidden />}
+            href="/visualizer"
+            label="Visualizer"
+            active={pathname.startsWith("/visualizer")}
+            icon={<Sparkles className="h-5 w-5" aria-hidden />}
           />
         </li>
         <li>
           <button
             type="button"
-            onClick={() => cart.setOpen(true)}
-            aria-label={`Cart, ${cart.count} item${cart.count === 1 ? "" : "s"}`}
+            onClick={openMobileMenu}
+            aria-haspopup="dialog"
             className="flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition active:text-foreground"
           >
-            <span className="relative">
-              <ShoppingBag className="h-5 w-5" aria-hidden />
-              {cart.ready && cart.count > 0 && (
-                <span className="absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-charcoal-dark ring-2 ring-background">
-                  {cart.count > 99 ? "99+" : cart.count}
-                </span>
-              )}
-            </span>
-            Cart
+            <Menu className="h-5 w-5" aria-hidden />
+            Menu
           </button>
         </li>
       </ul>
@@ -193,13 +187,11 @@ function BarLink({
   label,
   icon,
   active = false,
-  external = false,
 }: {
   href: string;
   label: string;
   icon: ReactNode;
   active?: boolean;
-  external?: boolean;
 }) {
   const className = cn(
     "relative flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition",
@@ -215,11 +207,7 @@ function BarLink({
     </>
   );
 
-  return external ? (
-    <a href={href} className={className}>
-      {content}
-    </a>
-  ) : (
+  return (
     <Link href={href} className={className} aria-current={active ? "page" : undefined}>
       {content}
     </Link>

@@ -59,10 +59,10 @@ export default function CalculatorPage() {
 
       <section className="container-fluid pt-header md:pt-[calc(var(--header-height)+2rem)]">
         <p className="eyebrow">Planning tools</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
+        <h1 className="mt-4 max-w-3xl type-display">
           Floor calculator: precise budgets, zero guesswork.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-5 max-w-2xl type-lead text-muted-foreground">
           Enter your room, choose a product, and get the order quantity with wastage and a costed
           estimate including installation.
         </p>
@@ -74,7 +74,7 @@ export default function CalculatorPage() {
         <div className="container-fluid grid gap-10 py-16 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">How it works</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight">Measuring for a new floor</h2>
+            <h2 className="mt-3 type-h2">Measuring for a new floor</h2>
           </div>
           <dl className="space-y-8 lg:col-span-8">
             {faqs.map((faq) => (

@@ -19,10 +19,7 @@ export function ClosingCta() {
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="-z-10 object-cover opacity-35"
           />
-          <h2
-            id="home-start"
-            className="max-w-lg text-balance font-display text-[1.9rem] leading-[1.1] tracking-[-0.02em] md:text-[2.4rem]"
-          >
+          <h2 id="home-start" className="type-h2 max-w-lg">
             Ready when you are. Book a free site survey.
           </h2>
           <p className="mt-4 max-w-md leading-relaxed text-primary-foreground/80">
@@ -55,9 +52,7 @@ export function ClosingCta() {
 
         <div className="flex flex-col justify-between gap-8 bg-surface p-8 md:p-12 lg:col-span-5">
           <div>
-            <h3 className="font-display text-2xl font-semibold tracking-tight">
-              Architects, contractors and developers
-            </h3>
+            <h3 className="type-h3">Architects, contractors and developers</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Open a trade account for project pricing, free sample boxes, BIM files and a dedicated
               account manager.

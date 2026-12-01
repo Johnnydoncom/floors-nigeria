@@ -75,7 +75,7 @@ export function FloorCalculator() {
               <Ruler className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-2xl">Configure your project</h2>
+              <h2 className="type-h3">Configure your project</h2>
               <div className="text-sm text-muted-foreground">
                 Rectangular room · imperial coming soon
               </div>
@@ -113,7 +113,9 @@ export function FloorCalculator() {
       <div className="lg:col-span-5">
         <div className="sticky top-24 rounded-xl bg-charcoal-dark p-6 text-primary-foreground shadow-elevated md:p-10">
           <h2 className="eyebrow text-gold-light">Live estimate</h2>
-          <div className="mt-3 font-display text-5xl tracking-tight">₦{total.toLocaleString()}</div>
+          <div className="mt-3 break-words font-display text-[clamp(2rem,1.4rem+3vw,3rem)] leading-none tracking-tight tabular-nums">
+            ₦{total.toLocaleString()}
+          </div>
           <div className="text-primary-foreground/60 text-sm mt-1">
             Excludes VAT · Valid 14 days
           </div>

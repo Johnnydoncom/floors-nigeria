@@ -138,7 +138,7 @@ export function CartView() {
       </div>
 
       <aside className="rounded-xl border border-border bg-surface p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:col-span-4">
-        <h2 className="flex items-center justify-between font-display text-2xl">
+        <h2 className="flex items-center justify-between type-h3">
           Order summary
           {loading && (
             <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Updating" />

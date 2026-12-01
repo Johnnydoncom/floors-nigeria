@@ -34,9 +34,7 @@ export default async function CategoriesPage() {
           <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">
             Categories
           </p>
-          <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl tracking-tight md:text-5xl">
-            Every surface we supply, by family.
-          </h1>
+          <h1 className="mt-3 max-w-3xl type-h1">Every surface we supply, by family.</h1>
           <p className="mt-4 max-w-2xl text-primary-foreground/75">
             Pick a material to see what we stock, or browse the whole catalogue and filter by room,
             look, finish and budget.

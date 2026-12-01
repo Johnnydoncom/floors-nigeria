@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: PageProps) {
       {(product.description || product.highlights.length > 0) && (
         <section className="container-fluid grid gap-10 border-t border-border py-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-2xl tracking-tight">About this product</h2>
+            <h2 className="type-h3">About this product</h2>
             {product.description && <RichText text={product.description} className="mt-4" />}
             {product.installation_notes && (
               <>
@@ -123,7 +123,7 @@ export default async function ProductPage({ params }: PageProps) {
 
       {product.related_products.length > 0 && (
         <section className="container-fluid border-t border-border py-14">
-          <h2 className="font-display text-2xl tracking-tight">You may also consider</h2>
+          <h2 className="type-h3">You may also consider</h2>
           <Suspense fallback={null}>
             <ProductGrid products={product.related_products} className="mt-8" />
           </Suspense>

@@ -63,9 +63,7 @@ export default function Industries() {
       <section className="pt-header md:pt-[calc(var(--header-height)+2rem)] container-fluid">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-gold">Solutions</p>
-          <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight max-w-4xl text-balance">
-            One house. Every sector.
-          </h1>
+          <h1 className="mt-4 type-display max-w-4xl">One house. Every sector.</h1>
         </Reveal>
       </section>
 
@@ -83,7 +81,7 @@ export default function Industries() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <h3 className="font-display text-3xl">{ind.name}</h3>
+                  <h3 className="type-h3">{ind.name}</h3>
                   <p className="mt-1 text-sm opacity-85">{ind.desc}</p>
                   <div className="mt-4 inline-flex items-center gap-1.5 text-sm">
                     Explore <ArrowUpRight className="h-4 w-4" />

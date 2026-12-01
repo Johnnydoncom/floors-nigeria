@@ -108,10 +108,8 @@ export default async function ProjectPage({ params }: PageProps) {
         </nav>
 
         <p className="eyebrow mt-8">{[project.sector, project.city].filter(Boolean).join(" · ")}</p>
-        <h1 className="mt-3 max-w-4xl font-display text-4xl tracking-tight text-balance md:text-6xl md:leading-[1.05]">
-          {project.title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{project.summary}</p>
+        <h1 className="mt-3 max-w-4xl type-display">{project.title}</h1>
+        <p className="mt-5 max-w-2xl type-lead text-muted-foreground">{project.summary}</p>
       </section>
 
       <section className="container-fluid pt-10">
@@ -153,7 +151,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {gallery.length > 0 && (
         <section className="container-fluid py-10" aria-labelledby="gallery-heading">
-          <h2 id="gallery-heading" className="font-display text-2xl tracking-tight md:text-3xl">
+          <h2 id="gallery-heading" className="type-h3">
             Project gallery
           </h2>
           <div className="mt-8">
@@ -164,10 +162,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {beforeAfter > 0 && (
         <section className="container-fluid py-10" aria-labelledby="before-after-heading">
-          <h2
-            id="before-after-heading"
-            className="font-display text-2xl tracking-tight md:text-3xl"
-          >
+          <h2 id="before-after-heading" className="type-h3">
             Before &amp; after
           </h2>
           <div className="mt-8 space-y-6">
@@ -202,9 +197,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Planning something similar?</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight md:text-4xl">
-                Floors for {project.sector.toLowerCase()} spaces
-              </h2>
+              <h2 className="mt-3 type-h2">Floors for {project.sector.toLowerCase()} spaces</h2>
             </div>
             <Link
               href="/contact"
@@ -234,7 +227,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {others.length > 0 && (
         <section className="border-t border-border bg-surface py-16 md:py-20">
           <div className="container-fluid">
-            <h2 className="font-display text-2xl tracking-tight md:text-3xl">More projects</h2>
+            <h2 className="type-h3">More projects</h2>
             <div className="mt-8 grid gap-x-5 gap-y-8 md:grid-cols-3">
               {others.map((other) => (
                 <ProjectCard key={other.id} project={other} />

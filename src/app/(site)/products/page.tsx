@@ -42,9 +42,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
               Catalogue
             </p>
-            <h1 className="mt-1 text-balance font-display text-3xl tracking-tight md:text-4xl">
-              Every floor we supply, in one place.
-            </h1>
+            <h1 className="mt-1 type-h1">Every floor we supply, in one place.</h1>
             <p className="mt-2 text-muted-foreground">
               Filter by room, look, finish and budget — then see your choice in your own space.
             </p>

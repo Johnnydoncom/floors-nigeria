@@ -15,7 +15,7 @@ export function AuthHeading({
       <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
         {eyebrow}
       </p>
-      <h1 className="mt-3 font-display text-3xl tracking-tight md:text-4xl">{title}</h1>
+      <h1 className="mt-3 type-h1">{title}</h1>
       {children && <div className="mt-3 text-sm text-muted-foreground">{children}</div>}
     </div>
   );

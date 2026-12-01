@@ -77,7 +77,7 @@ export default async function QuotePage({ params }: PageProps) {
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold print:mt-6">
               Quotation
             </p>
-            <h2 className="mt-2 font-display text-3xl tracking-tight">{quote.reference}</h2>
+            <h2 className="mt-2 type-h2">{quote.reference}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{quoteSummary(quote)}</p>
           </div>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">

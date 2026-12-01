@@ -117,7 +117,7 @@ export function OrderStatusView({ reference }: { reference: string }) {
   if (load.state === "missing") {
     return (
       <div className="mx-auto max-w-xl py-20 text-center">
-        <h1 className="font-display text-3xl tracking-tight">We can&apos;t open this order</h1>
+        <h1 className="type-h1">We can&apos;t open this order</h1>
         <p className="mt-3 text-muted-foreground">
           Use the link in your order email, or sign in to the account you ordered with. If you paid
           and need help, contact us quoting <span className="font-mono">{reference}</span>.
@@ -163,7 +163,7 @@ export function OrderStatusView({ reference }: { reference: string }) {
           </span>
           <div>
             <p className="eyebrow">Order {order.reference}</p>
-            <h1 className="mt-2 font-display text-3xl tracking-tight md:text-4xl">
+            <h1 className="mt-2 type-h1">
               {paid
                 ? "Thank you — your order is confirmed"
                 : awaitingTransfer

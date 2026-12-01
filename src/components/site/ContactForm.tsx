@@ -150,9 +150,7 @@ export function ContactForm({ enquiry, email }: { enquiry?: Enquiry; email?: str
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold text-charcoal-dark">
           <Check className="h-6 w-6" aria-hidden />
         </span>
-        <h2 className="mt-6 font-display text-2xl tracking-tight">
-          Thank you — we have your enquiry
-        </h2>
+        <h2 className="mt-6 type-h3">Thank you — we have your enquiry</h2>
         <p className="mt-3 text-muted-foreground">
           A specifier will contact you within one working day
           {sent ? (

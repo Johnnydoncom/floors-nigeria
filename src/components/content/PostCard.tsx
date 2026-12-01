@@ -53,7 +53,7 @@ export function PostCard({
         <Heading
           className={cn(
             "mt-2 tracking-tight transition group-hover:text-gold text-balance",
-            feature ? "font-display text-3xl md:text-5xl" : "font-display text-xl",
+            feature ? "type-h2" : "font-display text-xl",
           )}
         >
           {post.title}

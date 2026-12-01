@@ -226,10 +226,7 @@ export function BranchLocator() {
               <section key={group.id} aria-labelledby={`region-${group.id}`}>
                 <header className="mb-5 flex items-end justify-between gap-4 border-b border-border pb-4">
                   <div>
-                    <h2
-                      id={`region-${group.id}`}
-                      className="font-display text-2xl tracking-tight md:text-3xl"
-                    >
+                    <h2 id={`region-${group.id}`} className="type-h3">
                       {group.name}
                     </h2>
                     <p className="mt-1 text-sm text-muted-foreground">{group.summary}</p>
