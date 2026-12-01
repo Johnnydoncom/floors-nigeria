@@ -229,6 +229,7 @@
  *   type-h1       utility page h1    30px → 44px  (cart, product, catalogue)
  *   type-h2       section headings   26px → 40px
  *   type-h3       card / panel titles 20px → 26px
+ *   type-title    a product's name   24px → 32px  (beside a gallery)
  *   type-lead     the intro paragraph under a heading 17px → 20px
  */
 @utility type-display {
@@ -264,6 +265,15 @@
   font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
   line-height: 1.22;
   letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 

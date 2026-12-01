@@ -10,7 +10,7 @@ export function ProductDocuments({ documents }: { documents: ProductDocument[] }
   if (documents.length === 0) return null;
 
   return (
-    <section className="container-fluid border-t border-border py-14">
+    <section className="container-fluid border-t border-border py-10 md:py-14">
       <h2 className="type-h3">Downloads</h2>
 
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -20,7 +20,7 @@ export function ProductDocuments({ documents }: { documents: ProductDocument[] }
               href={document.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 border border-border p-4 transition hover:border-gold hover:text-gold"
+              className="flex items-center justify-between gap-4 rounded-lg border border-border p-4 transition hover:border-gold hover:text-gold"
             >
               <span>
                 <span className="block text-sm font-medium">{document.title}</span>

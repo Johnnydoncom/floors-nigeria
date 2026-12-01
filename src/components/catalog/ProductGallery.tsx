@@ -71,7 +71,7 @@ export function ProductGallery({
         aria-roledescription="carousel"
         aria-label={`${title} media`}
         onKeyDown={onKeyDown}
-        className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-muted shadow-luxe"
+        className="group relative aspect-[4/3] overflow-hidden bg-muted sm:rounded-lg sm:shadow-luxe"
       >
         {active.kind === "image" && (
           <MagnifierImage
@@ -168,12 +168,13 @@ export function ProductGallery({
           items={items}
           activeIndex={index}
           onSelect={setActiveIndex}
-          className="mt-3"
+          // Phones swipe the photo and read the counter, as in an app.
+          className="mt-3 max-sm:hidden"
         />
       )}
 
       {(spinIndex >= 0 || panoramaIndex >= 0 || photoCount > 1) && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 max-sm:px-4">
           {spinIndex >= 0 && (
             <button
               type="button"

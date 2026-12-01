@@ -18,10 +18,13 @@ export function FavoriteButton({
   productId,
   productSlug,
   variantId,
+  compact = false,
 }: {
   productId: number;
   productSlug: string;
   variantId?: number | null;
+  /** A round heart icon, for an app-style top row. */
+  compact?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -86,10 +89,25 @@ export function FavoriteButton({
 
   const saved = status?.saved ?? false;
 
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        disabled={busy}
+        aria-pressed={saved}
+        aria-label={saved ? "Saved to your account" : "Save to your account"}
+        className="grid h-10 w-10 place-items-center rounded-full transition active:bg-muted disabled:opacity-50"
+      >
+        <Heart className={cn("h-[18px] w-[18px]", saved && "fill-gold text-gold")} aria-hidden />
+      </button>
+    );
+  }
+
   return (
     <Button
       variant="ghost"
-      className="h-11 rounded-none"
+      className="h-11 rounded-md"
       onClick={toggle}
       disabled={busy}
       aria-pressed={saved}

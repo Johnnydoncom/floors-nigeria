@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
@@ -12,6 +11,9 @@ import { ProductPurchasePanel } from "@/components/catalog/ProductPurchasePanel"
 import { ProductSpecifications } from "@/components/catalog/ProductSpecifications";
 import { ProductDocuments } from "@/components/catalog/ProductDocuments";
 import { ProductReviews } from "@/components/catalog/ProductReviews";
+import { FavoriteButton } from "@/components/catalog/FavoriteButton";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { ShareButton } from "@/components/site/ShareButton";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -59,41 +61,35 @@ export default async function ProductPage({ params }: PageProps) {
     <>
       <JsonLd data={[productSchema(product), breadcrumbSchema(crumbs)]} />
 
-      <nav aria-label="Breadcrumb" className="container-fluid pt-header">
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          {crumbs.map((crumb, index) => (
-            <li key={crumb.url} className="flex items-center gap-2">
-              {index > 0 && <span aria-hidden>/</span>}
-              {index === crumbs.length - 1 ? (
-                <span className="text-foreground">{crumb.name}</span>
-              ) : (
-                <Link href={crumb.url} className="transition hover:text-foreground">
-                  {crumb.name}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <Breadcrumbs
+        trail={crumbs}
+        className="container-fluid md:pt-8"
+        actions={
+          <>
+            <ShareButton title={product.name} path={`/product/${product.slug}`} />
+            <FavoriteButton productId={product.id} productSlug={product.slug} compact />
+          </>
+        }
+      />
 
-      <section className="container-fluid pb-16 pt-8">
+      <section className="container-fluid pb-10 pt-1 md:pb-16 md:pt-8">
         <ProductPurchasePanel product={product} />
       </section>
 
       {(product.description || product.highlights.length > 0) && (
-        <section className="container-fluid grid gap-10 border-t border-border py-14 lg:grid-cols-12">
+        <section className="container-fluid grid gap-8 border-t border-border py-10 md:gap-10 md:py-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="type-h3">About this product</h2>
             {product.description && <RichText text={product.description} className="mt-4" />}
             {product.installation_notes && (
               <>
-                <h3 className="mt-8 font-display text-lg">Installation</h3>
+                <h3 className="mt-8 font-display text-base font-semibold">Installation</h3>
                 <p className="mt-2 text-muted-foreground">{product.installation_notes}</p>
               </>
             )}
             {product.care_notes && (
               <>
-                <h3 className="mt-8 font-display text-lg">Care</h3>
+                <h3 className="mt-8 font-display text-base font-semibold">Care</h3>
                 <p className="mt-2 text-muted-foreground">{product.care_notes}</p>
               </>
             )}
@@ -122,10 +118,10 @@ export default async function ProductPage({ params }: PageProps) {
       <ProductReviews reviews={product.reviews} rating={product.rating} />
 
       {product.related_products.length > 0 && (
-        <section className="container-fluid border-t border-border py-14">
+        <section className="container-fluid border-t border-border py-10 md:py-14">
           <h2 className="type-h3">You may also consider</h2>
           <Suspense fallback={null}>
-            <ProductGrid products={product.related_products} className="mt-8" />
+            <ProductGrid products={product.related_products} className="mt-6 md:mt-8" />
           </Suspense>
         </section>
       )}

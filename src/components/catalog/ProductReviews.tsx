@@ -12,7 +12,7 @@ export function ProductReviews({
   if (reviews.length === 0) return null;
 
   return (
-    <section className="container-fluid border-t border-border py-14">
+    <section className="container-fluid border-t border-border py-10 md:py-14">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="type-h3">Customer reviews</h2>
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -24,9 +24,11 @@ export function ProductReviews({
 
       <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map((review) => (
-          <li key={review.id} className="border border-border p-6">
+          <li key={review.id} className="rounded-lg border border-border p-5 md:p-6">
             <Stars value={review.rating} />
-            {review.title && <h3 className="mt-3 font-display text-lg">{review.title}</h3>}
+            {review.title && (
+              <h3 className="mt-3 font-display text-base font-semibold">{review.title}</h3>
+            )}
             {review.body && <p className="mt-2 text-sm text-muted-foreground">{review.body}</p>}
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
               {review.author_name} · {formatDate(review.published_at)}

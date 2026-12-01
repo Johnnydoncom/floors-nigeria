@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export type BreadcrumbTrail = { name: string; url: string }[];
 
@@ -39,26 +40,11 @@ export function CategoryHero({
   hrefPrefix?: string;
 }) {
   return (
-    <section className="border-b border-border bg-surface/50 pt-header">
-      <div className="container-fluid py-6 lg:py-8">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            {trail.map((crumb, index) => (
-              <li key={crumb.url} className="flex items-center gap-2">
-                {index > 0 && <span aria-hidden>/</span>}
-                {index === trail.length - 1 ? (
-                  <span className="text-foreground">{crumb.name}</span>
-                ) : (
-                  <Link href={crumb.url} className="transition hover:text-foreground">
-                    {crumb.name}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+    <section className="border-b border-border bg-surface/50 md:pt-8">
+      <div className="container-fluid pb-5 pt-2 md:py-6 lg:py-8">
+        <Breadcrumbs trail={trail} className="-mt-2 md:mt-0" />
 
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-6 md:mt-4">
           <div className="min-w-0 max-w-2xl">
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
               {eyebrow}

@@ -38,7 +38,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
         A short masthead — the title and the material families — so the
         products start within the first screen on a phone.
       */}
-      <section className="border-b border-border bg-surface/50 pt-2 sm:pt-header">
+      <section className="border-b border-border bg-surface/50 pt-2 sm:pt-8">
         <div className="container-fluid space-y-4 py-4 sm:space-y-6 sm:py-6 lg:py-8">
           <div className="max-w-3xl">
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">

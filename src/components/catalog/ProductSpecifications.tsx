@@ -8,10 +8,10 @@ export function ProductSpecifications({ groups }: { groups: SpecificationGroup[]
   if (groups.length === 0) return null;
 
   return (
-    <section className="container-fluid border-t border-border py-14">
+    <section className="container-fluid border-t border-border py-10 md:py-14">
       <h2 className="type-h3">Specifications</h2>
 
-      <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-8 md:mt-8 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
         {groups.map((group) => (
           <div key={group.group}>
             <h3 className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">

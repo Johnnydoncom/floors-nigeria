@@ -119,8 +119,9 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
 
   return (
     <>
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="min-w-0 lg:col-span-7">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        {/* Edge to edge on a phone, as in a shopping app. */}
+        <div className="min-w-0 max-sm:-mx-4 lg:col-span-7">
           {/* Keyed by variation: a new selection starts on its own lead photo. */}
           <ProductGallery
             key={variant?.id ?? "product"}
@@ -131,21 +132,23 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
         </div>
 
         <div className="min-w-0 lg:col-span-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
             {product.brand?.name ?? product.category?.name}
             {variant && <span className="ml-2 text-foreground/60">SKU {variant.sku}</span>}
           </p>
 
-          <h1 className="mt-3 type-h1">{product.name}</h1>
+          <h1 className="mt-2 type-title">{product.name}</h1>
 
           {product.short_description && (
-            <p className="mt-3 text-muted-foreground">{product.short_description}</p>
+            <p className="mt-2 text-[15px] text-muted-foreground">{product.short_description}</p>
           )}
 
-          <div className="mt-6 flex items-baseline gap-3">
-            <span className="font-mono text-3xl">{naira(price)}</span>
+          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-mono text-[1.375rem] font-semibold sm:text-[1.75rem]">
+              {naira(price)}
+            </span>
             {variant?.pricing.is_on_sale && variant.pricing.price !== null && (
-              <span className="font-mono text-lg text-muted-foreground line-through">
+              <span className="font-mono text-base text-muted-foreground line-through">
                 {naira(variant.pricing.price)}
               </span>
             )}
@@ -186,7 +189,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
               Area required (m²)
             </label>
             <div className="mt-2 flex items-center gap-3">
-              <div className="flex h-12 items-center border border-border">
+              <div className="flex h-12 items-center overflow-hidden rounded-md border border-border">
                 <button
                   type="button"
                   onClick={() => setQuantity((current) => Math.max(MINIMUM_QUANTITY, current - 5))}
@@ -231,41 +234,45 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
           </div>
 
           <div className="mt-8 space-y-3">
-            <Button
-              size="lg"
-              className="h-12 w-full rounded-none"
-              disabled={!canBuy}
-              onClick={addToCart}
-            >
-              {buyLabel}
-            </Button>
+            {/* Phones and tablets buy from the bottom bar (ProductActionBar). */}
+            <div className="hidden space-y-3 lg:block">
+              <Button
+                size="lg"
+                className="h-12 w-full rounded-md"
+                disabled={!canBuy}
+                onClick={addToCart}
+              >
+                {buyLabel}
+              </Button>
 
-            {/* Most buyers order by WhatsApp: the colour, area and link go with it. */}
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 w-full items-center justify-center gap-2 bg-[#1DAA53] font-display text-sm font-semibold text-white transition hover:bg-[#178F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DAA53] focus-visible:ring-offset-2"
-            >
-              <WhatsAppIcon className="h-5 w-5" aria-hidden />
-              Order on WhatsApp
-            </a>
+              {/* Most buyers order by WhatsApp: the colour, area and link go with it. */}
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#1DAA53] font-display text-sm font-semibold text-white transition hover:bg-[#178F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DAA53] focus-visible:ring-offset-2"
+              >
+                <WhatsAppIcon className="h-5 w-5" aria-hidden />
+                Order on WhatsApp
+              </a>
+            </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="flex gap-2">
-                <Button asChild variant="outline" className="h-12 min-w-0 flex-1 rounded-none">
+                <Button asChild variant="outline" className="h-12 min-w-0 flex-1 rounded-md">
                   <Link href={visualizerHref}>
                     <Sparkles className="h-4 w-4" aria-hidden />
                     See it in your room
                   </Link>
                 </Button>
                 <VisualizerQrButton
+                  className="hidden lg:inline-flex"
                   productSlug={product.slug}
                   productName={product.name}
                   variantSku={variant?.sku}
                 />
               </div>
-              <Button asChild variant="outline" className="h-12 rounded-none">
+              <Button asChild variant="outline" className="h-12 rounded-md">
                 <Link
                   href={`/calculator?product=${product.slug}${variant ? `&variant=${variant.sku}` : ""}`}
                 >
@@ -278,7 +285,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
             {selectedChoice && product.samples_enabled && (
               <Button
                 variant="outline"
-                className="h-12 w-full rounded-none border-gold/60 bg-gold/5 hover:bg-gold/10"
+                className="h-12 w-full rounded-md border-gold/60 bg-gold/5 hover:bg-gold/10"
                 onClick={() => setIsSampleOpen(true)}
               >
                 <Package className="h-4 w-4" aria-hidden />
@@ -286,18 +293,20 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
               </Button>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
-              <Button asChild variant="ghost" className="h-11 rounded-none">
+            <div className="grid gap-3 md:grid-cols-2">
+              <Button asChild variant="ghost" className="h-11 rounded-md">
                 <Link href={`/contact?product=${product.slug}`}>
                   <Ruler className="h-4 w-4" aria-hidden />
                   Book a site survey
                 </Link>
               </Button>
-              <FavoriteButton
-                productId={product.id}
-                productSlug={product.slug}
-                variantId={variant?.id}
-              />
+              <div className="hidden md:grid">
+                <FavoriteButton
+                  productId={product.id}
+                  productSlug={product.slug}
+                  variantId={variant?.id}
+                />
+              </div>
             </div>
           </div>
 
@@ -342,11 +351,19 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
       )}
 
       <ProductActionBar
-        price={price}
-        unitLabel={variant?.pricing.unit_label ?? null}
+        unitPrice={price}
+        quantity={quantity}
+        unit={variant ? unitSymbol(variant.pricing.unit) : "m²"}
+        compareAtUnitPrice={variant?.pricing.is_on_sale ? variant.pricing.price : null}
+        imageUrl={leadImage(media)?.url ?? product.image_url}
         canBuy={canBuy}
         buyLabel={buyLabel}
         onAddToCart={addToCart}
+        onEditArea={() => {
+          const input = document.getElementById("quantity");
+          input?.scrollIntoView({ behavior: "smooth", block: "center" });
+          input?.focus({ preventScroll: true });
+        }}
         whatsAppHref={whatsAppHref}
       />
     </>
