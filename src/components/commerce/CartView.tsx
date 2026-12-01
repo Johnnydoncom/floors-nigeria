@@ -37,7 +37,9 @@ export function CartView() {
   const cart = useCart();
   const { summary, config, error, loading } = useCartSummary();
   const lines = new Map(summary?.lines.map((line) => [line.variant_id, line]) ?? []);
-  const blocked = summary ? !summary.is_purchasable : true;
+  // Blocked only when the server says so: while prices load (slow on a
+  // phone connection) checkout stays open, and it re-prices everything anyway.
+  const blocked = summary !== null && !summary.is_purchasable;
   const checkoutOff = config !== null && !config.enabled;
   const subtotal = summary?.subtotal ?? cart.subtotal;
   const count = cart.items.length;
@@ -248,8 +250,8 @@ export function CartView() {
 
           {checkoutOff ? (
             <p className="mt-4 rounded-lg bg-background p-3 text-xs leading-relaxed text-muted-foreground">
-              Online payment isn&apos;t available right now. Send us your list on WhatsApp or
-              request a quote, and a consultant will confirm prices, delivery and installation.
+              Online ordering is paused right now. Send us your list on WhatsApp or request a quote,
+              and a consultant will confirm prices, delivery and installation.
             </p>
           ) : (
             <>

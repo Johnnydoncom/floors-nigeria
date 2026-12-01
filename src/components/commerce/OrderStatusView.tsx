@@ -138,16 +138,18 @@ export function OrderStatusView({ reference }: { reference: string }) {
   const paid = order.payment_status === "paid" || order.payment_status === "refunded";
   const awaitingTransfer =
     !paid && order.payment_method === "bank_transfer" && order.status === "pending";
+  // Placed with "pay after we confirm": nothing was attempted, so nothing failed.
+  const awaitingCall = !paid && order.payment_method === "manual" && order.status === "pending";
   const cancelled = order.status === "cancelled";
-  const failed = !paid && !awaitingTransfer && !cancelled;
+  const failed = !paid && !awaitingTransfer && !awaitingCall && !cancelled;
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
-        <div className="flex items-start gap-4">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
           <span
             className={cn(
-              "grid h-14 w-14 shrink-0 place-items-center rounded-full",
+              "grid h-12 w-12 shrink-0 place-items-center rounded-full sm:h-14 sm:w-14",
               paid ? "bg-gold text-charcoal-dark" : cancelled ? "bg-muted" : "bg-surface text-gold",
             )}
           >
@@ -155,6 +157,8 @@ export function OrderStatusView({ reference }: { reference: string }) {
               <Check className="h-7 w-7" aria-hidden />
             ) : awaitingTransfer ? (
               <Landmark className="h-6 w-6" aria-hidden />
+            ) : awaitingCall ? (
+              <Check className="h-7 w-7" aria-hidden />
             ) : cancelled ? (
               <AlertTriangle className="h-6 w-6" aria-hidden />
             ) : (
@@ -168,18 +172,22 @@ export function OrderStatusView({ reference }: { reference: string }) {
                 ? "Thank you — your order is confirmed"
                 : awaitingTransfer
                   ? "Almost done — complete your transfer"
-                  : cancelled
-                    ? "This order was cancelled"
-                    : "Your payment wasn't completed"}
+                  : awaitingCall
+                    ? "Thank you — we've received your order"
+                    : cancelled
+                      ? "This order was cancelled"
+                      : "Your payment wasn't completed"}
             </h1>
             <p className="mt-3 text-muted-foreground">
               {paid
                 ? `We've emailed a receipt to ${order.contact.email}. Our team will call you to arrange ${order.fulfilment === "pickup" ? "collection" : "delivery"}${order.requires_installation ? " and your site visit" : ""}.`
                 : awaitingTransfer
                   ? "Your order is reserved. Transfer the total below using your order reference; we confirm it as soon as the money arrives."
-                  : cancelled
-                    ? "Contact us if you have any questions about this order."
-                    : "No money has been taken for this order. You can try again below — your cart and prices are saved."}
+                  : awaitingCall
+                    ? `A consultant will call ${order.contact.phone} shortly to confirm prices, ${order.fulfilment === "pickup" ? "collection" : "delivery"}${order.requires_installation ? " and installation" : ""}, and to arrange payment. Nothing has been charged. We've emailed the details to ${order.contact.email}.`
+                    : cancelled
+                      ? "Contact us if you have any questions about this order."
+                      : "No money has been taken for this order. You can try again below — your cart and prices are saved."}
             </p>
           </div>
         </div>

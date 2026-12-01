@@ -347,5 +347,5 @@ function NavLink({
 }
 
 function noSubscribe() {
-  return () => { };
+  return () => {};
 }

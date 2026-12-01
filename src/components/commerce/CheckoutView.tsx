@@ -14,6 +14,7 @@ import {
   Loader2,
   Lock,
   PackageCheck,
+  PhoneCall,
   Truck,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -72,6 +73,7 @@ const METHOD_ICON: Record<PaymentMethodId, typeof CreditCard> = {
   paystack: CreditCard,
   flutterwave: CreditCard,
   bank_transfer: Landmark,
+  manual: PhoneCall,
 };
 
 /**
@@ -208,8 +210,11 @@ export function CheckoutView() {
     }
   }
 
-  const payLabel =
-    form.payment_method === "bank_transfer"
+  // Until the server has priced the cart there is no total to pay.
+  const calculating = !summary && !error;
+  const payLabel = calculating
+    ? "Calculating total…"
+    : form.payment_method === "bank_transfer" || form.payment_method === "manual"
       ? "Place order"
       : summary
         ? `Pay ${naira(summary.total)}`
@@ -320,7 +325,7 @@ export function CheckoutView() {
         {error && <Notice tone="danger">{error}</Notice>}
         {config && !config.enabled && (
           <Notice tone="warning">
-            Online payment isn&apos;t available right now.{" "}
+            Online ordering is paused right now.{" "}
             <Link href="/contact?enquiry=quote" className="font-semibold underline">
               Request a quote
             </Link>{" "}
@@ -497,7 +502,9 @@ export function CheckoutView() {
                   title={
                     method.id === "bank_transfer"
                       ? "Bank transfer"
-                      : `Pay online with ${method.label}`
+                      : method.id === "manual"
+                        ? method.label
+                        : `Pay online with ${method.label}`
                   }
                   description={method.description}
                 />
@@ -571,7 +578,7 @@ export function CheckoutView() {
           disabled={!canPlace}
           className="btn btn-primary mt-6 w-full disabled:opacity-50"
         >
-          {placing ? (
+          {placing || calculating ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
           ) : (
             <Lock className="h-4 w-4" aria-hidden />
@@ -587,14 +594,16 @@ export function CheckoutView() {
         <p className="mt-3 text-center text-xs text-muted-foreground">
           {form.payment_method === "bank_transfer"
             ? "You'll get our bank details next. Your order is confirmed when the transfer arrives."
-            : "You'll complete payment securely on the gateway's page and return here."}
+            : form.payment_method === "manual"
+              ? "Nothing is charged now. A consultant calls to confirm, then arranges payment."
+              : "You'll complete payment securely on the gateway's page and return here."}
         </p>
       </aside>
 
       <PayBar
         total={summary ? naira(summary.total) : null}
         label={payLabel}
-        placing={placing}
+        placing={placing || calculating}
         disabled={!canPlace}
         quoteOnly={Boolean(config && !config.enabled)}
       />

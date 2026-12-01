@@ -523,7 +523,8 @@ export type PortfolioProjectDetail = PortfolioProject & {
 
 // --- Cart, checkout and orders -----------------------------------------------
 
-export type PaymentMethodId = "paystack" | "flutterwave" | "bank_transfer";
+/** `manual`: no payment now; a consultant confirms the order, then arranges payment. */
+export type PaymentMethodId = "paystack" | "flutterwave" | "bank_transfer" | "manual";
 
 export type CheckoutConfig = {
   enabled: boolean;
