@@ -23,6 +23,11 @@ const LeadDialog = dynamic(
 /**
  * The product card used by listings, search and recommendations.
  *
+ * It sizes itself to its own width (a CSS container), not the screen: in a
+ * two-column phone grid a card is ~155px wide and drops to one action, a
+ * smaller price and smaller swatches; in a wider column or a homepage rail it
+ * shows the full set. `@min-[15rem]:` marks the roomy layout.
+ *
  * A client component because picking a colour swaps the photograph and the
  * price in place — the expectation a shopper brings from any modern store, and
  * far quicker than opening each product to compare finishes (§7).
@@ -68,7 +73,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-luxe",
+        "@container group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-luxe",
         className,
       )}
     >
@@ -79,7 +84,7 @@ export function ProductCard({
               src={image}
               alt={product.name}
               fill
-              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw"
               priority={priority}
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
@@ -91,7 +96,7 @@ export function ProductCard({
         </Link>
 
         {badge && (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-charcoal-dark/90 px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-charcoal-dark/90 px-2 py-0.5 font-display text-[9px] @min-[15rem]:left-3 @min-[15rem]:top-3 @min-[15rem]:px-2.5 @min-[15rem]:py-1 @min-[15rem]:text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light backdrop-blur-sm">
             {badge}
           </span>
         )}
@@ -108,7 +113,7 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 @min-[15rem]:p-4">
         <div className="flex items-center justify-between gap-3">
           <span className="truncate font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             {product.category?.name ?? product.brand?.name ?? "Flooring"}
@@ -125,7 +130,7 @@ export function ProductCard({
 
         {/* Imported titles run past 200 characters; two lines is the most a
             card can carry before the grid stops being scannable. */}
-        <h3 className="mt-2 min-h-[2.75rem] font-display text-[15px] leading-snug tracking-tight">
+        <h3 className="mt-1.5 min-h-[2.5rem] font-display text-[13.5px] leading-snug tracking-tight @min-[15rem]:mt-2 @min-[15rem]:min-h-[2.75rem] @min-[15rem]:text-[15px]">
           <Link href={href} className="line-clamp-2 transition hover:text-gold">
             {product.name}
           </Link>
@@ -144,14 +149,16 @@ export function ProductCard({
           />
         )}
 
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-3 @min-[15rem]:pt-4">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             {showFromPrice && <span className="text-xs text-muted-foreground">from</span>}
-            <span className="font-mono text-xl font-semibold">{naira(price)}</span>
+            <span className="font-mono text-base font-semibold @min-[15rem]:text-xl">
+              {naira(price)}
+            </span>
 
             {isOnSale && (
               <>
-                <span className="font-mono text-sm text-muted-foreground line-through">
+                <span className="font-mono text-xs text-muted-foreground line-through @min-[15rem]:text-sm">
                   {naira(compareAtPrice)}
                 </span>
                 <span className="sr-only">
@@ -161,7 +168,7 @@ export function ProductCard({
             )}
           </div>
 
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
             {product.default_variant?.pricing.unit_label ?? "per m²"}
             {selected && !selected.is_orderable
               ? " · Made to order"
@@ -172,15 +179,19 @@ export function ProductCard({
 
           <div
             className={cn(
-              "mt-3 grid gap-2",
-              isFloor ? "grid-cols-[1fr_auto_auto]" : "grid-cols-[1fr_auto]",
+              // Narrow: the one main action. Roomy: plus room and WhatsApp
+              // (both also a tap away in the phone's tab bar).
+              "mt-3 grid grid-cols-1 gap-2",
+              isFloor
+                ? "@min-[15rem]:grid-cols-[1fr_auto_auto]"
+                : "@min-[15rem]:grid-cols-[1fr_auto]",
             )}
           >
             {offersSample ? (
               <button
                 type="button"
                 onClick={() => setIsSampleOpen(true)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-charcoal px-3 font-display text-[13px] font-semibold text-primary-foreground transition hover:bg-charcoal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-charcoal px-2 font-display text-xs font-semibold @min-[15rem]:h-10 @min-[15rem]:px-3 @min-[15rem]:text-[13px] text-primary-foreground transition hover:bg-charcoal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 <Package className="h-3.5 w-3.5" aria-hidden />
                 Order sample
@@ -188,7 +199,7 @@ export function ProductCard({
             ) : (
               <Link
                 href={href}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-foreground/15 px-4 font-display text-[13px] font-semibold transition group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-primary-foreground"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-foreground/15 px-2 font-display text-xs font-semibold @min-[15rem]:h-10 @min-[15rem]:px-4 @min-[15rem]:text-[13px] transition group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-primary-foreground"
               >
                 View details
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -200,7 +211,7 @@ export function ProductCard({
                 href={roomHref}
                 aria-label={`See ${product.name} in a room`}
                 title="See in my room"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition hover:border-gold hover:bg-gold/10"
+                className="hidden h-10 w-10 items-center justify-center rounded-md border border-border text-foreground @min-[15rem]:inline-flex transition hover:border-gold hover:bg-gold/10"
               >
                 <Sparkles className="h-4 w-4" aria-hidden />
               </Link>
@@ -219,7 +230,7 @@ export function ProductCard({
               rel="noopener noreferrer"
               aria-label={`Order ${product.name} on WhatsApp`}
               title="Order on WhatsApp"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-[#1DAA53] transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              className="hidden h-10 w-10 items-center justify-center rounded-md border border-border text-[#1DAA53] @min-[15rem]:inline-flex transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
             >
               <WhatsAppIcon className="h-4 w-4" aria-hidden />
             </a>
@@ -278,7 +289,7 @@ function SwatchRow({
       <div
         role="radiogroup"
         aria-label={`${optionName} for ${productName}`}
-        className="flex items-center gap-1.5"
+        className="flex items-center gap-1 overflow-hidden @min-[15rem]:gap-1.5"
       >
         {terms.map((term) => {
           const isSelected = selected?.id === term.id;
@@ -295,11 +306,15 @@ function SwatchRow({
               onPointerEnter={(event) => event.pointerType === "mouse" && onPreview(term)}
               onPointerLeave={() => onPreview(null)}
               className={cn(
-                "rounded-full p-0.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                "shrink-0 rounded-full p-0.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                 isSelected ? "ring-2 ring-gold" : "hover:ring-1 hover:ring-border",
               )}
             >
-              <Swatch term={term} size="sm" className="rounded-full" />
+              <Swatch
+                term={term}
+                size="sm"
+                className="rounded-full @max-[15rem]:h-5 @max-[15rem]:w-5"
+              />
             </button>
           );
         })}
@@ -334,7 +349,7 @@ export function ProductCardSkeleton() {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
       <div className="aspect-square animate-pulse bg-muted" />
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-3 p-3 sm:p-4">
         <div className="h-3 w-24 animate-pulse bg-muted" />
         <div className="h-4 w-full animate-pulse bg-muted" />
         <div className="h-4 w-2/3 animate-pulse bg-muted" />

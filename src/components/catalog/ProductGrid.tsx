@@ -2,7 +2,8 @@ import { ProductCard, ProductCardSkeleton } from "./ProductCard";
 import type { ProductCard as ProductCardData } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
-const GRID_CLASSES = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
+/** Two columns from the smallest phone up, as shoppers expect from a store app. */
+const GRID_CLASSES = "grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3";
 
 export function ProductGrid({
   products,
@@ -24,7 +25,7 @@ export function ProductGrid({
   return (
     <div className={cn(GRID_CLASSES, className)}>
       {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < 3} />
+        <ProductCard key={product.id} product={product} priority={index < 4} />
       ))}
     </div>
   );

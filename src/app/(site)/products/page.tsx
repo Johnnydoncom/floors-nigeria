@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
-import { ShoppingSteps } from "@/components/catalog/ShoppingSteps";
 import { hasRefinements, type SearchParamsRecord } from "@/lib/catalog-filters";
 
 type PageProps = {
@@ -35,24 +34,25 @@ export default async function ProductsPage({ searchParams }: PageProps) {
 
   return (
     <>
-      {/* A short masthead: the families, how buying works, then the products. */}
-      <section className="border-b border-border bg-surface/50 pt-header">
-        <div className="container-fluid space-y-6 py-6 lg:py-8">
+      {/*
+        A short masthead — the title and the material families — so the
+        products start within the first screen on a phone.
+      */}
+      <section className="border-b border-border bg-surface/50 pt-2 sm:pt-header">
+        <div className="container-fluid space-y-4 py-4 sm:space-y-6 sm:py-6 lg:py-8">
           <div className="max-w-3xl">
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
               Catalogue
             </p>
             <h1 className="mt-1 type-h1">Every floor we supply, in one place.</h1>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-2 hidden text-muted-foreground sm:block">
               Filter by room, look, finish and budget — then see your choice in your own space.
             </p>
           </div>
 
-          <Suspense fallback={<div className="h-[188px]" aria-hidden />}>
+          <Suspense fallback={<div className="h-[104px] sm:h-[188px]" aria-hidden />}>
             <CategoryTiles />
           </Suspense>
-
-          <ShoppingSteps />
         </div>
       </section>
 

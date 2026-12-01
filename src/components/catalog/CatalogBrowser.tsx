@@ -44,7 +44,7 @@ export function CatalogBrowser({
   emptyMessage,
 }: CatalogBrowserProps) {
   return (
-    <div className="container-fluid grid gap-10 py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="container-fluid grid gap-10 py-4 sm:py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside className="hidden lg:block">
         <div className="sticky top-header-offset">
           <Suspense fallback={<FilterRailSkeleton />}>
@@ -57,7 +57,9 @@ export function CatalogBrowser({
         <Suspense fallback={null}>
           <SmartSearchNotice />
         </Suspense>
-        <Suspense fallback={<div className="mb-8 h-10 border-b border-border pb-6" />}>
+        <Suspense
+          fallback={<div className="mb-4 h-10 border-b border-border pb-4 sm:mb-8 sm:pb-6" />}
+        >
           <ToolbarSection
             searchParams={searchParams}
             baseFilters={baseFilters}
@@ -127,7 +129,7 @@ async function ToolbarSection({
   ]);
 
   return (
-    <div className="mb-8 border-b border-border pb-6">
+    <div className="mb-4 border-b border-border pb-4 sm:mb-8 sm:pb-6">
       <CatalogToolbar
         options={options}
         activeCount={countActiveFilters(urlFilters)}

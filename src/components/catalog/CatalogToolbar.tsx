@@ -39,14 +39,16 @@ export function CatalogToolbar({
   const activeSort = searchParams.get("sort") ?? "newest";
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    // Phones: search, then one row of count · sort · filters. From `sm` the
+    // count drops to its own line under the controls.
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
       <form
         role="search"
         onSubmit={(event) => {
           event.preventDefault();
           set("q", term.trim() || null);
         }}
-        className="relative min-w-[220px] flex-1"
+        className="relative w-full sm:w-auto sm:min-w-[220px] sm:flex-1"
       >
         <Search
           className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -75,7 +77,7 @@ export function CatalogToolbar({
         )}
       </form>
 
-      <div className="flex items-center gap-2">
+      <div className="order-3 flex items-center gap-2 sm:order-2">
         <label htmlFor="catalog-sort" className="sr-only">
           Sort products
         </label>
@@ -83,7 +85,7 @@ export function CatalogToolbar({
           id="catalog-sort"
           value={activeSort}
           onChange={(event) => set("sort", event.target.value)}
-          className="h-10 rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="h-10 max-w-[9.5rem] rounded-md border border-border bg-background px-2 text-sm outline-none sm:max-w-none sm:px-3 focus-visible:ring-2 focus-visible:ring-gold"
         >
           {options.sorts.map((sort) => (
             <option key={sort} value={sort}>
@@ -94,7 +96,7 @@ export function CatalogToolbar({
 
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" className="h-10 rounded-md lg:hidden">
+            <Button variant="outline" className="h-10 rounded-md px-3 lg:hidden">
               <SlidersHorizontal className="h-4 w-4" aria-hidden />
               Filters{activeCount > 0 ? ` (${activeCount})` : ""}
             </Button>
@@ -112,7 +114,7 @@ export function CatalogToolbar({
 
       <p
         aria-live="polite"
-        className="w-full font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+        className="order-2 min-w-0 flex-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:order-3 sm:w-full sm:flex-none"
       >
         {isPending ? "Updating results…" : `${resultCount} product${resultCount === 1 ? "" : "s"}`}
       </p>
