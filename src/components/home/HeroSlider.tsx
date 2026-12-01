@@ -165,13 +165,14 @@ export function HeroSlider({
   return (
     // A column: the copy takes the room left above the slide controls, so the
     // two can never overlap whatever the screen or the slide. Up to a full
-    // screen under the header; on phones 5rem shorter, to clear the floating
-    // action bar (4rem tall, 0.75rem above the edge, plus air).
+    // screen under the header. Tablets keep 5rem clear for the action bar;
+    // phones are shorter still (at most 38rem), so the hero never fills the
+    // whole phone and the next section shows under it.
     <section
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Featured floors"
-      className="relative isolate flex h-[calc(100svh-var(--header-height))] max-h-[52rem] min-h-[34rem] flex-col overflow-hidden bg-charcoal-dark text-primary-foreground max-lg:h-[calc(100svh-var(--header-height)-5rem)] max-lg:max-h-[46rem] max-lg:min-h-[28rem]"
+      className="relative isolate flex h-[calc(100svh-var(--header-height))] max-h-[52rem] min-h-[34rem] flex-col overflow-hidden bg-charcoal-dark text-primary-foreground max-lg:h-[calc(100svh-var(--header-height)-5rem)] max-lg:max-h-[46rem] max-lg:min-h-[28rem] max-md:h-[calc(100svh-var(--header-height)-7rem)] max-md:max-h-[38rem] max-md:min-h-[27rem]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
