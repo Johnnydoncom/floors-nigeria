@@ -38,14 +38,22 @@ export function QuantityStepper({
     if (clean !== value) onChange(clean);
   };
 
-  const box = size === "sm" ? "h-9" : "h-10";
-  const button = size === "sm" ? "w-9" : "w-10";
+  const box = size === "sm" ? "h-10" : "h-11";
+  const button = size === "sm" ? "w-10" : "w-11";
 
   return (
-    <div className={cn("inline-flex items-center rounded-md border border-border", box)}>
+    <div
+      className={cn(
+        "inline-flex items-center rounded-full border border-border bg-background",
+        box,
+      )}
+    >
       <button
         type="button"
-        className={cn("grid h-full place-items-center transition hover:text-gold", button)}
+        className={cn(
+          "grid h-full place-items-center rounded-full transition hover:text-gold active:bg-muted",
+          button,
+        )}
         onClick={() => commit(value - step)}
         aria-label={`Decrease ${label} by ${step} ${symbol}`}
       >
@@ -64,13 +72,16 @@ export function QuantityStepper({
           onKeyDown={(event) => {
             if (event.key === "Enter") commit(Number(draft));
           }}
-          className="h-full w-14 bg-transparent text-center font-mono text-sm outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-full w-12 bg-transparent text-center font-mono text-sm font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         <span className="font-mono text-xs text-muted-foreground">{symbol}</span>
       </label>
       <button
         type="button"
-        className={cn("grid h-full place-items-center transition hover:text-gold", button)}
+        className={cn(
+          "grid h-full place-items-center rounded-full transition hover:text-gold active:bg-muted",
+          button,
+        )}
         onClick={() => commit(value + step)}
         aria-label={`Increase ${label} by ${step} ${symbol}`}
       >

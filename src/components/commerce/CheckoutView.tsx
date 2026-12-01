@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   Building2,
+  ChevronDown,
   CreditCard,
   Hammer,
   Landmark,
@@ -22,10 +23,14 @@ import { useCartSummary } from "@/lib/commerce/use-cart-summary";
 import { naira, number } from "@/lib/format";
 import { stateLabel } from "@/lib/nigeria";
 import type { AuthUser, Order, PaymentMethodId } from "@/lib/api/types";
+import { useBottomBarOffset } from "@/lib/use-bottom-bar";
 import { cn } from "@/lib/utils";
 
+/** Height of the phone pay bar above the safe area. */
+const BAR_HEIGHT = "4.75rem";
+
 const field =
-  "h-12 w-full rounded-md border border-input bg-background px-4 text-sm outline-none transition focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-gold/30 aria-[invalid=true]:border-destructive";
+  "h-12 w-full rounded-lg border border-input bg-background px-4 text-sm outline-none transition focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-gold/30 aria-[invalid=true]:border-destructive";
 
 type Form = {
   full_name: string;
@@ -203,6 +208,68 @@ export function CheckoutView() {
     }
   }
 
+  const payLabel =
+    form.payment_method === "bank_transfer"
+      ? "Place order"
+      : summary
+        ? `Pay ${naira(summary.total)}`
+        : "Pay now";
+  const itemCount = cart.items.length;
+
+  const orderLines = (
+    <ul className="space-y-3">
+      {cart.items.map((item) => {
+        const priced = summary?.lines.find((line) => line.variant_id === item.variantId);
+        const variant = item.variant && item.variant !== item.name ? item.variant : null;
+        return (
+          <li key={item.variantId} className="flex items-center gap-3">
+            <span className="relative shrink-0">
+              <CartLineImage
+                src={priced?.image_url ?? item.img}
+                alt=""
+                sizes="56px"
+                className="h-14 w-14 rounded-lg"
+              />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="line-clamp-2 text-sm font-medium leading-snug">{item.name}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {variant ? `${variant} · ` : ""}
+                {number(item.qty)} {unitSymbol(item.unit)}
+              </p>
+              {priced?.issue && <p className="text-xs text-destructive">{priced.issue}</p>}
+            </div>
+            <span className="shrink-0 font-mono text-sm tabular-nums">
+              {naira(priced?.line_total ?? item.price * item.qty)}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const totals = (
+    <dl className="space-y-2.5 text-sm">
+      <Row label="Materials" value={naira(summary?.subtotal ?? cart.subtotal)} />
+      {form.requires_installation && (
+        <Row label="Installation" value={summary ? naira(summary.installation_fee) : "—"} />
+      )}
+      <Row
+        label={form.fulfilment === "pickup" ? "Collection" : "Delivery"}
+        value={!summary ? "—" : summary.delivery_fee === 0 ? "Free" : naira(summary.delivery_fee)}
+      />
+      {summary && summary.vat_rate > 0 && (
+        <Row label={`VAT (${number(summary.vat_rate)}%)`} value={naira(summary.vat_amount)} />
+      )}
+      <div className="flex items-baseline justify-between border-t border-border pt-3">
+        <dt className="font-medium">Total</dt>
+        <dd className="font-mono text-xl font-semibold tabular-nums">
+          {summary ? naira(summary.total) : "—"}
+        </dd>
+      </div>
+    </dl>
+  );
+
   if (!cart.ready) {
     return <div className="mt-10 h-96 animate-pulse rounded-xl bg-muted" aria-hidden />;
   }
@@ -222,9 +289,34 @@ export function CheckoutView() {
     <form
       onSubmit={placeOrder}
       noValidate
-      className="mt-10 grid items-start gap-10 lg:grid-cols-12"
+      className="mt-5 grid items-start gap-5 md:mt-8 md:gap-6 lg:grid-cols-12 lg:gap-10"
     >
-      <div className="space-y-6 lg:col-span-7">
+      <div className="space-y-4 md:space-y-6 lg:col-span-7">
+        {/* Phones: the order up top, folded, as in a shopping app. */}
+        <details className="group rounded-2xl border border-border bg-surface lg:hidden">
+          <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">
+                Order summary · {itemCount} item{itemCount === 1 ? "" : "s"}
+              </span>
+              <span className="text-xs text-muted-foreground group-open:hidden">
+                Tap to see items and charges
+              </span>
+            </span>
+            <span className="font-mono text-base font-semibold tabular-nums">
+              {summary ? naira(summary.total) : naira(cart.subtotal)}
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-muted-foreground transition group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <div className="space-y-4 border-t border-border p-4">
+            {orderLines}
+            <div className="border-t border-border pt-4">{totals}</div>
+          </div>
+        </details>
+
         {error && <Notice tone="danger">{error}</Notice>}
         {config && !config.enabled && (
           <Notice tone="warning">
@@ -434,7 +526,7 @@ export function CheckoutView() {
               type="checkbox"
               checked={form.consent_given}
               onChange={(event) => set("consent_given", event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[var(--charcoal)]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--charcoal)]"
               aria-invalid={Boolean(errors.consent_given) || undefined}
             />
             <span>
@@ -458,65 +550,21 @@ export function CheckoutView() {
 
         <Link
           href="/cart"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="hidden items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground lg:inline-flex"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden /> Back to cart
         </Link>
       </div>
 
-      <aside className="rounded-xl border border-border bg-surface p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:col-span-5">
-        <h2 className="flex items-center justify-between type-h3">
+      <aside className="hidden rounded-2xl border border-border bg-surface p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:col-span-5 lg:block">
+        <h2 className="flex items-center justify-between font-display text-lg font-semibold">
           Your order
           {loading && (
             <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Updating" />
           )}
         </h2>
-
-        <ul className="mt-5 space-y-4">
-          {cart.items.map((item) => {
-            const priced = summary?.lines.find((line) => line.variant_id === item.variantId);
-            return (
-              <li key={item.variantId} className="flex gap-3">
-                <CartLineImage
-                  src={priced?.image_url ?? item.img}
-                  alt=""
-                  sizes="56px"
-                  className="h-14 w-14 shrink-0 rounded-md"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{item.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {item.variant} · {number(item.qty)} {unitSymbol(item.unit)}
-                  </p>
-                  {priced?.issue && <p className="text-xs text-destructive">{priced.issue}</p>}
-                </div>
-                <span className="font-mono text-sm">
-                  {naira(priced?.line_total ?? item.price * item.qty)}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-
-        <dl className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
-          <Row label="Materials" value={naira(summary?.subtotal ?? cart.subtotal)} />
-          {form.requires_installation && (
-            <Row label="Installation" value={summary ? naira(summary.installation_fee) : "—"} />
-          )}
-          <Row
-            label={form.fulfilment === "pickup" ? "Collection" : "Delivery"}
-            value={
-              !summary ? "—" : summary.delivery_fee === 0 ? "Free" : naira(summary.delivery_fee)
-            }
-          />
-          {summary && summary.vat_rate > 0 && (
-            <Row label={`VAT (${number(summary.vat_rate)}%)`} value={naira(summary.vat_amount)} />
-          )}
-          <div className="flex items-baseline justify-between border-t border-border pt-3">
-            <dt className="font-medium">Total</dt>
-            <dd className="font-mono text-2xl">{summary ? naira(summary.total) : "—"}</dd>
-          </div>
-        </dl>
+        <div className="mt-5">{orderLines}</div>
+        <div className="mt-6 border-t border-border pt-5">{totals}</div>
 
         <button
           type="submit"
@@ -528,11 +576,7 @@ export function CheckoutView() {
           ) : (
             <Lock className="h-4 w-4" aria-hidden />
           )}
-          {form.payment_method === "bank_transfer"
-            ? "Place order"
-            : summary
-              ? `Pay ${naira(summary.total)}`
-              : "Pay now"}
+          {payLabel}
         </button>
         {summary && !summary.is_purchasable && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-destructive">
@@ -546,7 +590,72 @@ export function CheckoutView() {
             : "You'll complete payment securely on the gateway's page and return here."}
         </p>
       </aside>
+
+      <PayBar
+        total={summary ? naira(summary.total) : null}
+        label={payLabel}
+        placing={placing}
+        disabled={!canPlace}
+        quoteOnly={Boolean(config && !config.enabled)}
+      />
     </form>
+  );
+}
+
+/** The phone's fixed bar: the total and the one button that places the order. */
+function PayBar({
+  total,
+  label,
+  placing,
+  disabled,
+  quoteOnly,
+}: {
+  total: string | null;
+  label: string;
+  placing: boolean;
+  disabled: boolean;
+  quoteOnly: boolean;
+}) {
+  useBottomBarOffset(BAR_HEIGHT);
+
+  return (
+    <div
+      role="region"
+      aria-label="Place order"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_32px_-14px_oklch(0.2_0.01_90/0.25)] lg:hidden"
+    >
+      <div className="container-fluid flex h-[4.75rem] items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1 text-[11px] leading-tight text-muted-foreground">
+            <Lock className="h-3 w-3" aria-hidden /> Total to pay
+          </p>
+          <p className="truncate font-mono text-[clamp(15px,4.4vw,18px)] font-semibold leading-tight tabular-nums">
+            {total ?? "—"}
+          </p>
+        </div>
+        {quoteOnly ? (
+          <Link
+            href="/contact?enquiry=quote"
+            className="btn btn-primary h-12 shrink-0 rounded-xl px-5"
+          >
+            Request a quote
+          </Link>
+        ) : (
+          <button
+            type="submit"
+            disabled={disabled}
+            className="btn btn-primary h-12 max-w-[60%] shrink-0 rounded-xl px-5 disabled:opacity-50"
+          >
+            {placing ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : (
+              <Lock className="h-4 w-4" aria-hidden />
+            )}
+            <span className="truncate">{label}</span>
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -570,16 +679,19 @@ function Section({
 }) {
   return (
     <section
-      className="rounded-xl border border-border p-5 md:p-6"
+      className="rounded-2xl border border-border bg-card p-4 md:p-6"
       aria-labelledby={`step-${number}`}
     >
-      <h2 id={`step-${number}`} className="flex items-center gap-3 font-display text-lg">
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-charcoal-dark font-mono text-xs text-primary-foreground">
+      <h2
+        id={`step-${number}`}
+        className="flex items-center gap-3 font-display text-base font-semibold md:text-lg"
+      >
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-charcoal-dark font-mono text-xs text-primary-foreground">
           {number}
         </span>
         {title}
       </h2>
-      <div className="mt-5">{children}</div>
+      <div className="mt-4 md:mt-5">{children}</div>
     </section>
   );
 }
@@ -610,7 +722,7 @@ function Choice({
       disabled={disabled}
       onClick={onSelect}
       className={cn(
-        "flex w-full items-start gap-3 rounded-lg border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-[4.25rem] w-full items-start gap-3 rounded-xl border p-4 text-left transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
         selected
           ? "border-charcoal-dark bg-background ring-1 ring-charcoal-dark"
           : "border-border hover:border-foreground/30",
@@ -643,7 +755,7 @@ function FieldWrap({
   const errorId = `${id}-error`;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium">
         {label}
       </label>
       {children(id, error ? errorId : undefined)}

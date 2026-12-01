@@ -39,6 +39,20 @@ export function orderEnquiry({
 }
 
 /**
+ * The whole cart as a WhatsApp order: one line per item with its quantity,
+ * then the materials total, so a consultant can price delivery and reply.
+ */
+export function cartEnquiry(
+  lines: { name: string; variant?: string | null; quantity: string }[],
+  total: string,
+): string {
+  const items = lines
+    .map((line) => `• ${line.name}${line.variant ? ` (${line.variant})` : ""} — ${line.quantity}`)
+    .join("\n");
+  return `Hello Floor Nigeria, I would like to order:\n${items}\nMaterials total: ${total}\nPlease confirm delivery and payment.`;
+}
+
+/**
  * A general enquiry that says which page the visitor was reading, so the
  * consultant answering on WhatsApp starts with the same context.
  */

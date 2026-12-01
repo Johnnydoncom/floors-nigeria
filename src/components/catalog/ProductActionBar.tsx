@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Check, PencilLine, ShoppingBag } from "lucide-react";
 import { naira } from "@/lib/format";
+import { useBottomBarOffset } from "@/lib/use-bottom-bar";
 import { cn } from "@/lib/utils";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -59,24 +60,7 @@ export function ProductActionBar({
       ? (compareAtUnitPrice - unitPrice) * quantity
       : null;
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const narrow = window.matchMedia("(max-width: 1023px)");
-    const apply = () =>
-      root.style.setProperty(
-        "--mobile-bar-offset",
-        narrow.matches ? `calc(${BAR_HEIGHT} + env(safe-area-inset-bottom))` : "0px",
-      );
-    // A frame later as well: the site tab bar resets the offset as it hides.
-    apply();
-    const frame = window.requestAnimationFrame(apply);
-    narrow.addEventListener("change", apply);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      narrow.removeEventListener("change", apply);
-      root.style.setProperty("--mobile-bar-offset", "0px");
-    };
-  }, []);
+  useBottomBarOffset(BAR_HEIGHT);
 
   useEffect(
     () => () => {
