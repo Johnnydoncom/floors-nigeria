@@ -3,11 +3,21 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Calculator, Minus, Package, Plus, Ruler, Sparkles, Truck } from "lucide-react";
+import {
+  Calculator,
+  Minus,
+  Package,
+  Plus,
+  Ruler,
+  ShoppingBag,
+  Sparkles,
+  Truck,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCart, unitSymbol } from "@/lib/cart";
 import { naira, number, whatsAppLink } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { orderEnquiry, WHATSAPP_NUMBER } from "@/lib/site-contact";
 import { absoluteUrl } from "@/lib/structured-data";
 import type { Product } from "@/lib/api/types";
@@ -234,16 +244,22 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
           </div>
 
           <div className="mt-8 space-y-3">
-            {/* Phones and tablets buy from the bottom bar (ProductActionBar). */}
-            <div className="hidden space-y-3 lg:block">
-              <Button
-                size="lg"
-                className="h-12 w-full rounded-md"
-                disabled={!canBuy}
-                onClick={addToCart}
-              >
-                {buyLabel}
-              </Button>
+            {/*
+              Desktop: the two ways to buy side by side. Phones and tablets
+              buy from the bottom bar (ProductActionBar). Without a cart
+              price, WhatsApp takes the row rather than sit by a dead button.
+            */}
+            <div className={cn("hidden gap-3 lg:grid", canBuy && "lg:grid-cols-2")}>
+              {canBuy && (
+                <Button
+                  size="lg"
+                  className="h-12 w-full rounded-md font-display text-sm font-semibold"
+                  onClick={addToCart}
+                >
+                  <ShoppingBag className="h-4 w-4" aria-hidden />
+                  {buyLabel}
+                </Button>
+              )}
 
               {/* Most buyers order by WhatsApp: the colour, area and link go with it. */}
               <a

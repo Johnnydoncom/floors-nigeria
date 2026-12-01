@@ -6,7 +6,7 @@ import { getProduct } from "@/lib/api/catalog";
 import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RichText } from "@/components/site/RichText";
-import { ProductGrid } from "@/components/catalog/ProductGrid";
+import { SimilarProducts } from "@/components/catalog/SimilarProducts";
 import { ProductPurchasePanel } from "@/components/catalog/ProductPurchasePanel";
 import { ProductSpecifications } from "@/components/catalog/ProductSpecifications";
 import { ProductDocuments } from "@/components/catalog/ProductDocuments";
@@ -117,14 +117,13 @@ export default async function ProductPage({ params }: PageProps) {
       <ProductDocuments documents={product.documents} />
       <ProductReviews reviews={product.reviews} rating={product.rating} />
 
-      {product.related_products.length > 0 && (
-        <section className="container-fluid border-t border-border py-10 md:py-14">
-          <h2 className="type-h3">You may also consider</h2>
-          <Suspense fallback={null}>
-            <ProductGrid products={product.related_products} className="mt-6 md:mt-8" />
-          </Suspense>
-        </section>
-      )}
+      <Suspense fallback={null}>
+        <SimilarProducts
+          productId={product.id}
+          related={product.related_products}
+          categories={[...product.breadcrumbs].reverse()}
+        />
+      </Suspense>
     </>
   );
 }

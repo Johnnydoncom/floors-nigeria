@@ -20,7 +20,7 @@ export function TrustStrip() {
       {/* Phones: a row of compact cards that scrolls sideways. Wide: four columns. */}
       <ul
         aria-label="What every order comes with"
-        className="container-fluid scrollbar-none relative flex snap-x snap-mandatory scroll-px-5 gap-2 overflow-x-auto py-3 lg:grid lg:grid-cols-4 lg:gap-0 lg:overflow-visible lg:py-0"
+        className="container-fluid scrollbar-none relative flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto py-3 lg:grid lg:grid-cols-4 lg:gap-0 lg:overflow-visible lg:py-0"
       >
         {items.map((item, position) => (
           <li

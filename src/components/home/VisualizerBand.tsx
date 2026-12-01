@@ -35,7 +35,7 @@ export async function VisualizerBand() {
           </p>
         </div>
 
-        <div className="-mx-5 sm:mx-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <div className="-mx-4 sm:mx-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
           <RoomSwapDemo floors={floors} />
         </div>
 

@@ -105,7 +105,7 @@ export function BranchLocator() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Toolbar */}
-      <div className="z-20 min-w-0 -mx-5 border-y border-border bg-background/95 px-5 py-4 md:-mx-8 md:px-8 lg:sticky lg:top-header lg:col-span-12 lg:mx-0 lg:rounded-b-xl lg:border lg:border-t-0 lg:px-5">
+      <div className="z-20 min-w-0 -mx-4 border-y border-border bg-background/95 px-4 py-4 md:-mx-8 md:px-8 lg:sticky lg:top-header lg:col-span-12 lg:mx-0 lg:rounded-b-xl lg:border lg:border-t-0 lg:px-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
           <label className="relative block xl:w-80 xl:shrink-0">
             <span className="sr-only">Search branches</span>
@@ -138,7 +138,7 @@ export function BranchLocator() {
           <div
             role="group"
             aria-label="Filter by region"
-            className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-8 md:px-8 lg:-mx-5 lg:px-5 xl:mx-0 xl:flex-wrap xl:px-0"
+            className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 md:-mx-8 md:px-8 lg:-mx-5 lg:px-5 xl:mx-0 xl:flex-wrap xl:px-0"
           >
             {chips.map((chip) => {
               const on = region === chip.id;
