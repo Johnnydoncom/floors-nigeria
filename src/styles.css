@@ -365,7 +365,7 @@
     overflow-wrap: break-word;
   }
 
-  .prose-content > * + * {
+  .prose-content>*+* {
     margin-top: 1.25em;
   }
 
@@ -391,7 +391,7 @@
     font-size: 1.0625rem;
   }
 
-  .prose-content > :first-child {
+  .prose-content> :first-child {
     margin-top: 0;
   }
 
@@ -423,7 +423,7 @@
     list-style: decimal;
   }
 
-  .prose-content li + li {
+  .prose-content li+li {
     margin-top: 0.4em;
   }
 
@@ -516,6 +516,7 @@
 }
 
 @layer utilities {
+
   /*
    * The fixed header changes height by breakpoint: one row on phones, a
    * utility bar above it from `md`, and a navigation row from `lg`. Pages
@@ -581,8 +582,8 @@
     width: 100%;
     max-width: 96rem;
     margin-inline: auto;
-    padding-left: max(1.25rem, env(safe-area-inset-left));
-    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
   }
 
   @media (min-width: 768px) {
@@ -648,6 +649,7 @@
  * never zooms back out. Fields are 16px on touch screens, whatever their class.
  */
 @media (pointer: coarse) {
+
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
   select,
   textarea {
@@ -657,6 +659,7 @@
 
 /* Installed as an app: controls behave like native ones, not like web text. */
 @media (display-mode: standalone) {
+
   a,
   button,
   [role="button"],
@@ -683,6 +686,7 @@ html[data-install-card] [data-launcher] {
   from {
     transform: translateY(100%);
   }
+
   to {
     transform: none;
   }
@@ -692,6 +696,7 @@ html[data-install-card] [data-launcher] {
   from {
     transform: translateX(100%);
   }
+
   to {
     transform: none;
   }
@@ -701,6 +706,7 @@ html[data-install-card] [data-launcher] {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -720,6 +726,7 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     .sheet-up,
     .sheet-in-right,
     .fade-in {
@@ -750,6 +757,7 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     .network-pulse,
     .network-flow,
     .city-marquee {
@@ -763,6 +771,7 @@ html[data-install-card] [data-launcher] {
     transform: scale(1);
     opacity: 0.6;
   }
+
   to {
     transform: scale(3.2);
     opacity: 0;
@@ -839,6 +848,7 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     .hero-settle,
     .hero-copy-in,
     .hero-wipe {
@@ -851,6 +861,7 @@ html[data-install-card] [data-launcher] {
   from {
     clip-path: inset(0 100% 0 0);
   }
+
   to {
     clip-path: inset(0 0 0 0);
   }
@@ -860,6 +871,7 @@ html[data-install-card] [data-launcher] {
   from {
     transform: scale(1.07);
   }
+
   to {
     transform: scale(1);
   }
@@ -870,6 +882,7 @@ html[data-install-card] [data-launcher] {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -880,6 +893,7 @@ html[data-install-card] [data-launcher] {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -889,20 +903,24 @@ html[data-install-card] [data-launcher] {
   from {
     width: 0%;
   }
+
   to {
     width: 100%;
   }
 }
 
 @keyframes hero-wipe {
+
   0%,
   12% {
     --hero-wipe: 88%;
   }
+
   48%,
   62% {
     --hero-wipe: 42%;
   }
+
   98%,
   100% {
     --hero-wipe: 88%;
