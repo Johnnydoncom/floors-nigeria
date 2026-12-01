@@ -38,8 +38,8 @@ export function QuantityStepper({
     if (clean !== value) onChange(clean);
   };
 
-  const box = size === "sm" ? "h-10" : "h-11";
-  const button = size === "sm" ? "w-10" : "w-11";
+  const box = size === "sm" ? "h-9" : "h-11";
+  const button = size === "sm" ? "w-9" : "w-11";
 
   return (
     <div
@@ -72,7 +72,7 @@ export function QuantityStepper({
           onKeyDown={(event) => {
             if (event.key === "Enter") commit(Number(draft));
           }}
-          className="h-full w-12 bg-transparent text-center font-mono text-sm font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-full w-10 bg-transparent text-center font-mono text-sm font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         <span className="font-mono text-xs text-muted-foreground">{symbol}</span>
       </label>
