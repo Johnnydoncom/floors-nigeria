@@ -967,3 +967,22 @@ export type AdminPortfolio = ContentRecord & {
   floors: string[];
   photo_count: number;
 };
+
+/** A checkout discount code (admin → Coupons). */
+export type Coupon = {
+  id: number;
+  code: string;
+  description: string | null;
+  type: "percent" | "fixed";
+  value: number;
+  summary: string;
+  min_subtotal: number | null;
+  max_discount: number | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  usage_limit: number | null;
+  used_count: number;
+  first_order_only: boolean;
+  is_active: boolean;
+  created_at: string | null;
+};

@@ -23,6 +23,7 @@ export type NavIcon =
   | "reviews"
   | "textures"
   | "orders"
+  | "coupons"
   | "pages"
   | "posts"
   | "portfolio"
@@ -71,6 +72,7 @@ export const ADMIN_NAV: NavGroup[] = [
     label: "Commerce",
     items: [
       { href: "/admin/orders", label: "Orders", icon: "orders", permissions: ["orders.view"] },
+      { href: "/admin/coupons", label: "Coupons", icon: "coupons", permissions: ["coupons.view"] },
     ],
   },
   {

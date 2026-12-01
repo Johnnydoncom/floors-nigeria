@@ -355,6 +355,12 @@ export function OrderStatusView({ reference }: { reference: string }) {
         </ul>
         <dl className="mt-6 space-y-2.5 border-t border-border pt-5 text-sm">
           <SummaryRow label="Materials" value={naira(order.totals.subtotal)} />
+          {order.totals.discount > 0 && (
+            <SummaryRow
+              label={`Discount${order.totals.coupon_code ? ` (${order.totals.coupon_code})` : ""}`}
+              value={`−${naira(order.totals.discount)}`}
+            />
+          )}
           {order.totals.installation_fee > 0 && (
             <SummaryRow label="Installation" value={naira(order.totals.installation_fee)} />
           )}

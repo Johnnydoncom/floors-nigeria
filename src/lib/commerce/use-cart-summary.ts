@@ -8,6 +8,10 @@ export type SummaryOptions = {
   fulfilment?: "delivery" | "pickup";
   state?: string;
   requiresInstallation?: boolean;
+  /** A coupon to price with; the server says if it applies and why not. */
+  couponCode?: string;
+  /** For "first order only" codes: has this address ordered before? */
+  email?: string;
 };
 
 /**
@@ -15,7 +19,13 @@ export type SummaryOptions = {
  * change — debounced so typing a quantity sends one request. The cart's own
  * display prices are brought in line with the result.
  */
-export function useCartSummary({ fulfilment, state, requiresInstallation }: SummaryOptions = {}) {
+export function useCartSummary({
+  fulfilment,
+  state,
+  requiresInstallation,
+  couponCode,
+  email,
+}: SummaryOptions = {}) {
   const cart = useCart();
   // Read through a ref: the cart hands out a new `sync` whenever it changes,
   // and a price update must not trigger another pricing request.
@@ -34,7 +44,7 @@ export function useCartSummary({ fulfilment, state, requiresInstallation }: Summ
     () => cart.items.map((item) => ({ variant_id: item.variantId, quantity: item.qty })),
     [cart.items],
   );
-  const key = JSON.stringify({ items, fulfilment, state, requiresInstallation });
+  const key = JSON.stringify({ items, fulfilment, state, requiresInstallation, couponCode, email });
 
   useEffect(() => {
     if (!cart.ready) return;
@@ -58,6 +68,8 @@ export function useCartSummary({ fulfilment, state, requiresInstallation }: Summ
             fulfilment,
             state: state || undefined,
             requires_installation: requiresInstallation ?? false,
+            coupon_code: couponCode || undefined,
+            email: email || undefined,
           }),
           signal: controller.signal,
         });

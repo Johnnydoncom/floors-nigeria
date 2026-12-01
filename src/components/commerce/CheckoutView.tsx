@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { CartLineImage } from "@/components/site/CartLineImage";
+import { CheckoutCustomer, type CustomerMode } from "@/components/commerce/CheckoutCustomer";
+import { CouponField } from "@/components/commerce/CouponField";
 import { useCart, unitSymbol } from "@/lib/cart";
 import { useCartSummary } from "@/lib/commerce/use-cart-summary";
 import { naira, number } from "@/lib/format";
@@ -87,28 +89,45 @@ export function CheckoutView() {
   const [form, setForm] = useState<Form>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [placing, setPlacing] = useState(false);
+  // Who is buying: a guest (who may create an account) or a returning customer.
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [customerMode, setCustomerMode] = useState<CustomerMode>("new");
+  const [createAccount, setCreateAccount] = useState(false);
+  const [password, setPassword] = useState("");
+  // The code the customer asked to apply; the server says if it does.
+  const [couponCode, setCouponCode] = useState("");
   const { summary, config, error, loading } = useCartSummary({
     fulfilment: form.fulfilment,
     state: form.fulfilment === "delivery" ? form.state : undefined,
     requiresInstallation: form.requires_installation,
+    couponCode: couponCode || undefined,
+    // Only needed to check "first order only" codes.
+    email: couponCode ? form.email : undefined,
   });
 
-  // Prefill a signed-in customer's details; guests simply start blank.
+  /** Fill in a signed-in customer's details, keeping anything already typed. */
+  const fillFrom = (signedIn: AuthUser) => {
+    setForm((current) => ({
+      ...current,
+      full_name: current.full_name || signedIn.customer_profile?.full_name || signedIn.name,
+      email: signedIn.email,
+      phone: current.phone || signedIn.phone || signedIn.customer_profile?.phone || "",
+      city: current.city || signedIn.customer_profile?.city || "",
+      state: signedIn.customer_profile?.state || current.state,
+    }));
+  };
+
+  // Already signed in: say so and prefill. Guests simply start blank.
   useEffect(() => {
     let cancelled = false;
     fetch("/api/auth/me", { headers: { Accept: "application/json" } })
       .then((response) => (response.ok ? response.json() : null))
       .then((payload: { user: AuthUser | null } | null) => {
-        const user = payload?.user;
-        if (cancelled || !user || user.is_staff) return;
-        setForm((current) => ({
-          ...current,
-          full_name: current.full_name || user.customer_profile?.full_name || user.name,
-          email: current.email || user.email,
-          phone: current.phone || user.phone || user.customer_profile?.phone || "",
-          city: current.city || user.customer_profile?.city || "",
-          state: user.customer_profile?.state || current.state,
-        }));
+        const signedIn = payload?.user;
+        if (cancelled || !signedIn || signedIn.is_staff) return;
+        setUser(signedIn);
+        setCustomerMode("returning");
+        fillFrom(signedIn);
       })
       .catch(() => undefined);
     return () => {
@@ -144,8 +163,11 @@ export function CheckoutView() {
     !config?.installation_states.length ||
     (form.fulfilment === "delivery" && config.installation_states.includes(form.state));
   const issues = summary?.issues ?? {};
+  // A returning customer signs in first; their details come from the account.
+  const needsSignIn = !user && customerMode === "returning";
   const canPlace =
     !placing &&
+    !needsSignIn &&
     !!summary?.is_purchasable &&
     !!config?.enabled &&
     form.payment_method !== "" &&
@@ -157,6 +179,46 @@ export function CheckoutView() {
 
     setPlacing(true);
     setErrors({});
+
+    // A new customer who asked for an account gets it first, so the order
+    // is placed signed in and appears in it.
+    if (!user && createAccount) {
+      if (password.length < 8) {
+        setErrors({ password: "Choose a password of at least 8 characters." });
+        toast.error("Choose a password of at least 8 characters.");
+        setPlacing(false);
+        return;
+      }
+      const registered = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.full_name,
+          email: form.email,
+          phone: form.phone || undefined,
+          password,
+          password_confirmation: password,
+        }),
+      }).catch(() => null);
+      const payload = (await registered?.json().catch(() => ({}))) as {
+        user?: AuthUser;
+        message?: string;
+        errors?: Record<string, string[]>;
+      };
+      if (!registered?.ok || !payload?.user) {
+        const taken = (payload?.errors?.email?.[0] ?? "").toLowerCase().includes("taken");
+        const message = taken
+          ? "An account already uses this email. Sign in as a returning customer, or untick “Create an account”."
+          : (Object.values(payload?.errors ?? {})[0]?.[0] ??
+            payload?.message ??
+            "We couldn't create your account.");
+        setErrors({ password: message });
+        toast.error(message);
+        setPlacing(false);
+        return;
+      }
+      setUser(payload.user);
+    }
 
     try {
       const response = await fetch("/api/checkout/orders", {
@@ -172,6 +234,8 @@ export function CheckoutView() {
             form.requires_installation && form.preferred_installation_date
               ? form.preferred_installation_date
               : null,
+          // Only a code the server applied; a rejected one is simply left off.
+          coupon_code: summary?.coupon?.code ?? undefined,
         }),
       });
       const payload = (await response.json().catch(() => ({}))) as Partial<PlacedOrder> & {
@@ -256,6 +320,12 @@ export function CheckoutView() {
   const totals = (
     <dl className="space-y-2.5 text-sm">
       <Row label="Materials" value={naira(summary?.subtotal ?? cart.subtotal)} />
+      {summary && summary.discount > 0 && (
+        <div className="flex justify-between gap-4 text-[#137a3b]">
+          <dt>Discount{summary.coupon ? ` (${summary.coupon.code})` : ""}</dt>
+          <dd className="text-right font-mono">−{naira(summary.discount)}</dd>
+        </div>
+      )}
       {form.requires_installation && (
         <Row label="Installation" value={summary ? naira(summary.installation_fee) : "—"} />
       )}
@@ -273,6 +343,16 @@ export function CheckoutView() {
         </dd>
       </div>
     </dl>
+  );
+
+  const coupon = (
+    <CouponField
+      applied={summary?.coupon ?? null}
+      error={couponCode ? (summary?.coupon_error ?? null) : null}
+      checking={Boolean(couponCode) && loading}
+      onApply={setCouponCode}
+      onRemove={() => setCouponCode("")}
+    />
   );
 
   if (!cart.ready) {
@@ -321,6 +401,7 @@ export function CheckoutView() {
             <div className="border-t border-border pt-4">{totals}</div>
           </div>
         </details>
+        <div className="lg:hidden">{coupon}</div>
 
         {error && <Notice tone="danger">{error}</Notice>}
         {config && !config.enabled && (
@@ -334,7 +415,29 @@ export function CheckoutView() {
         )}
 
         <Section number={1} title="Your details">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <CheckoutCustomer
+            user={user}
+            mode={customerMode}
+            onModeChange={setCustomerMode}
+            onSignedIn={(signedIn) => {
+              setUser(signedIn);
+              fillFrom(signedIn);
+              toast.success(`Welcome back, ${signedIn.name.split(" ")[0]}`);
+            }}
+            onSignedOut={() => {
+              setUser(null);
+              setCustomerMode("new");
+            }}
+            createAccount={createAccount}
+            onCreateAccountChange={setCreateAccount}
+            password={password}
+            onPasswordChange={(value) => {
+              setPassword(value);
+              if (errors.password) setErrors(({ password: _, ...rest }) => rest);
+            }}
+            passwordError={errors.password}
+          />
+          <div className={cn("mt-4 grid gap-4 sm:grid-cols-2", needsSignIn && "hidden")}>
             <Input
               label="Full name"
               autoComplete="name"
@@ -571,7 +674,8 @@ export function CheckoutView() {
           )}
         </h2>
         <div className="mt-5">{orderLines}</div>
-        <div className="mt-6 border-t border-border pt-5">{totals}</div>
+        <div className="mt-5 border-t border-border pt-4">{coupon}</div>
+        <div className="mt-4 border-t border-border pt-5">{totals}</div>
 
         <button
           type="submit"

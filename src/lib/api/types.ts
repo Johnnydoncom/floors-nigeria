@@ -560,6 +560,11 @@ export type PricedLine = {
 export type PricedCart = {
   lines: PricedLine[];
   subtotal: number;
+  /** Coupon discount off the materials subtotal. */
+  discount: number;
+  coupon: { code: string; summary: string; description: string | null } | null;
+  /** Why the entered code doesn't apply; the rest of the cart is unaffected. */
+  coupon_error: string | null;
   installation_fee: number;
   delivery_fee: number;
   vat_rate: number;
@@ -608,6 +613,8 @@ export type Order = {
   totals: {
     currency: string;
     subtotal: number;
+    discount: number;
+    coupon_code: string | null;
     installation_fee: number;
     delivery_fee: number;
     vat_rate: number;

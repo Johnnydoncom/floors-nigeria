@@ -149,6 +149,9 @@
 
   html {
     scroll-behavior: smooth;
+    /* A field scrolled into view (focus, "next" on a phone keyboard) stops
+       above a fixed bottom bar instead of underneath it. */
+    scroll-padding-bottom: calc(var(--mobile-bar-offset, 0px) + 1rem);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -375,7 +378,7 @@
     overflow-wrap: break-word;
   }
 
-  .prose-content>*+* {
+  .prose-content > * + * {
     margin-top: 1.25em;
   }
 
@@ -401,7 +404,7 @@
     font-size: 1.0625rem;
   }
 
-  .prose-content> :first-child {
+  .prose-content > :first-child {
     margin-top: 0;
   }
 
@@ -433,7 +436,7 @@
     list-style: decimal;
   }
 
-  .prose-content li+li {
+  .prose-content li + li {
     margin-top: 0.4em;
   }
 
@@ -526,7 +529,6 @@
 }
 
 @layer utilities {
-
   /*
    * The fixed header changes height by breakpoint: one row on phones, a
    * utility bar above it from `md`, and a navigation row from `lg`. Pages
@@ -659,7 +661,6 @@
  * never zooms back out. Fields are 16px on touch screens, whatever their class.
  */
 @media (pointer: coarse) {
-
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
   select,
   textarea {
@@ -669,7 +670,6 @@
 
 /* Installed as an app: controls behave like native ones, not like web text. */
 @media (display-mode: standalone) {
-
   a,
   button,
   [role="button"],
@@ -736,7 +736,6 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     .sheet-up,
     .sheet-in-right,
     .fade-in {
@@ -767,7 +766,6 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     .network-pulse,
     .network-flow,
     .city-marquee {
@@ -858,7 +856,6 @@ html[data-install-card] [data-launcher] {
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     .hero-settle,
     .hero-copy-in,
     .hero-wipe {
@@ -920,7 +917,6 @@ html[data-install-card] [data-launcher] {
 }
 
 @keyframes hero-wipe {
-
   0%,
   12% {
     --hero-wipe: 88%;
